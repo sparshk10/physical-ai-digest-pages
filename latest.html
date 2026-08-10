@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physical AI &amp; Robotics — 2026-08-05</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --panel:#fff; --ink:#1b1a18; --muted:#6b6862; --faint:#96928a;
+  --rule:#e6e2db; --accent:#b4471f; --accent-soft:#fdf1ec; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14150f; --panel:#1b1c16; --ink:#eceadf; --muted:#a8a496; --faint:#77746a;
+    --rule:#2d2e26; --accent:#e8834f; --accent-soft:#2a1c14; --shadow:none;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#faf9f7; --panel:#fff; --ink:#1b1a18; --muted:#6b6862; --faint:#96928a;
+  --rule:#e6e2db; --accent:#b4471f; --accent-soft:#fdf1ec; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#14150f; --panel:#1b1c16; --ink:#eceadf; --muted:#a8a496; --faint:#77746a;
+  --rule:#2d2e26; --accent:#e8834f; --accent-soft:#2a1c14; --shadow:none;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  font-feature-settings:"kern","liga";
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- masthead ---------- */
+header.masthead{border-bottom:1px solid var(--rule);background:var(--panel)}
+.masthead .wrap{padding-top:34px;padding-bottom:26px}
+.kicker{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  font-weight:650;margin:0 0 10px
+}
+h1{
+  margin:0;font-size:clamp(28px,4.2vw,42px);line-height:1.12;letter-spacing:-.022em;
+  font-weight:680;font-family:ui-serif,Georgia,"Times New Roman",serif;
+}
+.meta{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--rule);
+  border-radius:999px;padding:4px 11px;white-space:nowrap
+}
+.chip b{color:var(--ink);font-weight:620}
+.actions{position:absolute;top:22px;right:24px;display:flex;gap:8px}
+.btn{
+  font:inherit;font-size:12.5px;color:var(--muted);background:var(--panel);
+  border:1px solid var(--rule);border-radius:8px;padding:6px 11px;cursor:pointer;
+  text-decoration:none;line-height:1.4
+}
+.btn:hover{color:var(--ink);border-color:var(--accent)}
+.masthead{position:relative}
+/* On narrow screens the absolute buttons would sit on top of the kicker. */
+@media (max-width:620px){
+  .actions{position:static;justify-content:flex-end;margin-bottom:14px}
+  .masthead .wrap{padding-top:20px}
+}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:210px minmax(0,1fr);gap:52px;padding:38px 0 80px;align-items:start}
+.cols.nonav{grid-template-columns:minmax(0,1fr)}
+.cols.nonav article{max-width:none}
+/* ---------- toc ---------- */
+nav.toc{position:sticky;top:24px;font-size:13.5px;border-left:2px solid var(--rule);padding-left:18px}
+nav.toc .lbl{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  font-weight:650;margin-bottom:12px
+}
+nav.toc a{
+  display:block;padding:5px 0;color:var(--muted);text-decoration:none;line-height:1.4;
+  border-left:2px solid transparent;margin-left:-20px;padding-left:18px
+}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* Must come AFTER the nav.toc rules above: media queries add no specificity,
+   so a later same-specificity rule would win and leave the sidebar sticky —
+   floating it over the article on every sub-880px window. */
+@media (max-width:880px){
+  .cols{grid-template-columns:1fr;gap:0;padding-top:24px}
+  nav.toc{
+    position:static;margin-bottom:32px;border-left:0;
+    border-top:1px solid var(--rule);padding:20px 0 0
+  }
+}
+
+/* ---------- article ---------- */
+article{max-width:70ch}
+article h2{
+  margin:0 0 18px;font-size:25px;line-height:1.22;letter-spacing:-.016em;font-weight:660;
+  font-family:ui-serif,Georgia,serif;scroll-margin-top:24px
+}
+article h2:not(:first-child){margin-top:52px;padding-top:30px;border-top:1px solid var(--rule)}
+article h3{
+  margin:38px 0 14px;font-size:13px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);font-weight:660;scroll-margin-top:24px
+}
+article p{margin:0 0 17px}
+article ul,article ol{margin:0 0 20px;padding-left:0;list-style:none}
+article ol{counter-reset:n}
+article li{position:relative;margin:0 0 15px;padding-left:20px}
+article ul>li::before{
+  content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);opacity:.55
+}
+article ol>li{counter-increment:n}
+article ol>li::before{
+  content:counter(n);position:absolute;left:0;top:.1em;font-size:12px;
+  color:var(--faint);font-variant-numeric:tabular-nums
+}
+article li>ul,article li>ol{margin:12px 0 0}
+article strong{font-weight:645;color:var(--ink)}
+article em{font-style:italic;color:var(--muted)}
+article a{
+  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);
+  padding-bottom:.5px
+}
+article a:hover{background:var(--accent-soft);color:var(--accent)}
+article blockquote{
+  margin:0 0 20px;padding:2px 0 2px 18px;border-left:2px solid var(--accent);
+  color:var(--muted);font-style:italic
+}
+article code{
+  font:0.87em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);
+  padding:1.5px 5px;border-radius:4px
+}
+article pre{
+  background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:0 0 20px
+}
+article pre code{background:none;padding:0}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+
+/* ---------- "Everything at a glance" panel ---------- */
+h2#everything-at-a-glance{
+  margin-top:44px;padding:0 0 0 16px;border-top:0;border-left:3px solid var(--accent);
+  font-size:15px;letter-spacing:.09em;text-transform:uppercase;font-family:inherit;
+  font-weight:660;color:var(--accent)
+}
+h2#everything-at-a-glance + ul{
+  background:var(--panel);border:1px solid var(--rule);border-radius:10px;
+  padding:20px 22px 20px 20px;box-shadow:var(--shadow);margin-bottom:8px
+}
+h2#everything-at-a-glance + ul > li{margin-bottom:11px;padding-left:18px;font-size:15px;line-height:1.55}
+h2#everything-at-a-glance + ul > li:last-child{margin-bottom:0}
+h2#everything-at-a-glance + ul > li::before{top:.62em;width:4px;height:4px;opacity:.7}
+h2#everything-at-a-glance + ul > li > strong{
+  color:var(--accent);font-weight:650;font-size:12.5px;letter-spacing:.05em;
+  text-transform:uppercase
+}
+
+/* ---------- run log (what happened between runs) ---------- */
+.rl{margin-top:56px;padding-top:34px;border-top:1px solid var(--rule)}
+.rl h2{margin:0 0 6px}
+.rl .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.rl .run{border-left:2px solid var(--rule);padding:0 0 4px 18px;margin:0 0 22px;position:relative}
+.rl .run.cur{border-left-color:var(--accent)}
+.rl .run::before{
+  content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--rule)
+}
+.rl .run.cur::before{border-color:var(--accent)}
+.rl .hd{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:9px}
+.rl .when{font-weight:645;font-size:14.5px}
+.rl .tag{
+  font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:650;
+  color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px
+}
+.rl .win{font-size:12.5px;color:var(--faint)}
+.rl ul{margin:0;padding:0;list-style:none}
+.rl li{position:relative;padding-left:16px;margin:0 0 7px;font-size:14px;line-height:1.55;color:var(--muted)}
+.rl li::before{
+  content:"";position:absolute;left:2px;top:.66em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent);opacity:.5
+}
+.rl li strong{color:var(--accent);font-weight:650;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.rl li a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.rl li a:hover{border-color:var(--accent);color:var(--accent)}
+.rl li em{font-style:normal;color:var(--faint);font-size:12.5px}
+.rl .none{color:var(--faint);font-size:13.5px;font-style:italic}
+
+/* ---------- interactive timeline ---------- */
+.tl{margin-top:56px;padding-top:34px;border-top:1px solid var(--rule)}
+.tl h2{margin:0 0 6px}
+.tl .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.tl .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tl .seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.tl .seg button{
+  font:inherit;font-size:12.5px;padding:7px 13px;border:0;background:var(--panel);
+  color:var(--muted);cursor:pointer;border-right:1px solid var(--rule)
+}
+.tl .seg button:last-child{border-right:0}
+.tl .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tl .cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.tl .cat{
+  font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--rule);background:var(--panel);color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px
+}
+.tl .cat .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.tl .cat[aria-pressed="false"]{opacity:.4}
+.tl .cat[aria-pressed="true"]{color:var(--ink);border-color:var(--c)}
+.tl .count{font-size:12.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+.tl .track{position:relative;padding-left:26px}
+.tl .track::before{
+  content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--rule)
+}
+.tl .per{margin:0 0 6px;position:relative}
+.tl .per > h3{
+  margin:22px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);font-weight:660
+}
+.tl .per:first-child > h3{margin-top:0}
+.tl .per > h3::before{
+  content:"";position:absolute;left:-26px;margin-top:5px;width:14px;height:14px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)
+}
+.tl .per > h3 span{color:var(--faint);font-weight:500;letter-spacing:.04em;margin-left:8px}
+.tl .ev{
+  position:relative;background:var(--panel);border:1px solid var(--rule);
+  border-left:3px solid var(--c);border-radius:8px;padding:11px 14px;margin:0 0 8px;
+  cursor:pointer
+}
+.tl .ev:hover{border-color:var(--c)}
+.tl .ev .t{font-weight:620;font-size:14.5px;line-height:1.4}
+.tl .ev .m{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:3px;font-weight:640}
+.tl .ev .x{
+  font-size:14px;color:var(--muted);line-height:1.6;margin-top:9px;
+  display:none
+}
+.tl .ev[aria-expanded="true"] .x{display:block}
+.tl .ev .x a{color:var(--ink);border-bottom:1px solid var(--c)}
+.tl .ev .more{font-size:11.5px;color:var(--faint);margin-top:6px}
+.tl .ev[aria-expanded="true"] .more{display:none}
+.tl .empty{color:var(--muted);font-size:14px;padding:20px 0}
+@media print{ .tl .ev .x{display:block} .tl .ctrl,.tl .cats{display:none} }
+
+/* ---------- historical log ---------- */
+/* display:table overrides the generic `article table{display:block}` rule
+   further down, which would otherwise apply to the log too. */
+.log{width:100%;border-collapse:collapse;font-size:14px;display:table}
+.log th{
+  text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);font-weight:650;padding:0 14px 10px 0;border-bottom:1px solid var(--rule)
+}
+.log td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.log tr:hover td{background:var(--accent-soft)}
+.log .d a{font-weight:640;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+.log .d a:hover{color:var(--accent)}
+.log .n{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.log .w{color:var(--muted);font-size:13px}
+.log .t{color:var(--muted);font-size:13px}
+@media (max-width:720px){
+  .log .w,.log th.w{display:none}
+}
+article table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:14.5px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--rule);padding:8px 11px;text-align:left}
+article th{background:var(--panel);font-weight:640}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);background:var(--panel);color:var(--muted);font-size:13px}
+footer .wrap{padding:24px 0 40px}
+footer a{color:var(--muted)}
+.archive{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.archive a{
+  font-size:12.5px;text-decoration:none;color:var(--muted);background:var(--bg);
+  border:1px solid var(--rule);border-radius:6px;padding:3px 9px
+}
+.archive a:hover{color:var(--accent);border-color:var(--accent)}
+@media print{
+  nav.toc,.actions,footer{display:none}
+  .cols{grid-template-columns:1fr}
+  body{background:#fff}
+  article a{border-bottom:0;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="actions">
+      <button class="btn" id="theme" type="button">Theme</button>
+      <a class="btn" href="index.html">Log</a>
+    </div>
+    <p class="kicker">Physical AI &amp; Robotics Briefing</p>
+    <h1>Physical AI &amp; Robotics — 2026-08-05</h1>
+    <div class="meta"><span class="chip"><b>85</b> items</span><span class="chip"><b>73</b> outlets</span><span class="chip"><b>4</b> verticals</span><span class="chip"><b>1d</b> covering</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="cols">
+    <nav class="toc"><div class="lbl">Contents</div><a href="#everything-at-a-glance">Everything at a glance</a><a href="#by-industry">By industry</a><a href="#robot-foundation-models-world-models-28" style="padding-left:32px;font-size:12.5px">Robot foundation models &amp; world models (28)</a><a href="#humanoids-35" style="padding-left:32px;font-size:12.5px">Humanoids (35)</a><a href="#manufacturing-automotive-16" style="padding-left:32px;font-size:12.5px">Manufacturing &amp; automotive (16)</a><a href="#warehouse-logistics-fulfillment-6" style="padding-left:32px;font-size:12.5px">Warehouse, logistics &amp; fulfillment (6)</a><a href="#run-log">Run log</a><a href="#timeline">Timeline</a></nav>
+    <article><h2 id="everything-at-a-glance">Everything at a glance</h2>
+<p><em>No commentary in this mode — ranked by how many outlets ran each story, which is a rough proxy for significance.</em></p>
+<ul>
+<li><strong>Robot foundation models</strong> — <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNWlBCWWJjZWJJd2ZsbVlsRTc2VkVxRFlDMFVRSFB2WVo0cUxsTFNRZ2VIZDZETDhad2pGX29Eb2o2WUhodEQ4MjJEMEFDOGZFbDFrRVVFOEREVzJnRVBnQ243Mm5YTHNXcm5kcHZ4V3FLOUQ3ejhVdjk3RTZPNW92M2dZQzhhczQ?oc=5">Better Robotics Stock: Tesla vs. Nvidia</a> <em>(4 outlets)</em> — The Motley Fool</li>
+<li><strong>Manufacturing</strong> — <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBTTjR3TElrYnN3OVJMQ0I3RGM5Qk9yZHA2ZWYtd1c1b21ycG5ZNG1nU2pXSll0ZWRvVEhVTEx4NWw3UWxOYkZsMVk0MXY0cmFnWi1yMW4ydHA5MUdGQWtCZkJqeHRRX0kxREVyNjIyMHF1UWsxMXNZ?oc=5">Zip Chain Lifter Market</a> <em>(3 outlets)</em> — Future Market Insights</li>
+<li><strong>Humanoids</strong> — <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNeG1GT2dpeGdzcmc0eksxRENTRXBtOXdua21wdzM5Yk9IaXlqRTZCVmc4Y3RrUzRCZmtaZHJWWHA0X2g3MnVQY2RzajZidG9UUHVKeDBvdGpvcTRqS3FEOHpwVGsxS3hRcGc1cElxaDJDY05JcmwyekdNbktQbVNvRS1tck1kdk9zbkNlZFRabXN6Z1FXYXhiazlWVkx2eU02TmJBWUR2NnJvdXpfUzRUeU9QRm5VQ0E4NWlWWVRhSnVKeHVSVUE?oc=5">Top industrial robotics plays for the physical AI boom By Investing.com</a> <em>(2 outlets)</em> — Investing.com South Africa</li>
+<li><strong>Robot foundation models</strong> — <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMS1lVHlidnV4aTFjOUZESWpkdUM0bUU0OU1UZ3V6R1c4cEdGYkszelJyOC12X1NmZ2lIUzRPRkNjVVNucGVxSXJYRUY0N0VHSEF4YU03d0w1R1lRNklWUkk4MzNPdGtrWDdQQVRiZDFrS2JGNjNiOGFwSV92bVFRcnJZRmhqXzZX?oc=5">Molex Introduces MiniMix Hybrid Power and Signal Connectors to Accelerate Humanoid Robotics Mass-Production Scaling</a> <em>(2 outlets)</em> — AOL.com</li>
+<li><strong>Humanoids</strong> — <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE50TTk2WDl2Zy00emJXTmRNN0xoWjNGaWxnaWQwRDJLamRNMVVTZ2hrblBJcjhyWmxrZXdKOG1RM1N0T0hvYnpKM0dkS0FrVEIwQ25nMGt6YzJmOWZrLUNPM2pn?oc=5">China’s Unitree Robotics kicks off STAR Market IPO pricing; valuation may top 109b yuan</a> <em>(2 outlets)</em> — Global Times</li>
+<li><strong>Humanoids</strong> — <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQMUpzbk5pblpvbnE0d1lxcnp1Vl9FT2VQdC1IbWQ3eENJcF9PejhfMVBrUXBZYW5ldFkwY2t3SHBKTlJ1eDBOdlJrZjBXaDl2MjAxV2c5ZnliQnRyN296eU9Gdm9jQzdIem4wUWNRSFBEU1lnQk5ISkpfUzRyMFFpdlpZQjU4ZHR0aTR6SHlXRzl0bXRMTEFfWU1SanRmYXFIckdXWlNwYjJ4cFlSS3dUU3p1OVdCUQ?oc=5">Bandai Unveils New Gundam SEED FREEDOM Cavalier Aifrid METAL ROBOT SPIRITS Figure</a> <em>(2 outlets)</em> — Essential Japan</li>
+</ul>
+<h2 id="by-industry">By industry</h2>
+<h3 id="robot-foundation-models-world-models-28">Robot foundation models &amp; world models (28)</h3>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNWlBCWWJjZWJJd2ZsbVlsRTc2VkVxRFlDMFVRSFB2WVo0cUxsTFNRZ2VIZDZETDhad2pGX29Eb2o2WUhodEQ4MjJEMEFDOGZFbDFrRVVFOEREVzJnRVBnQ243Mm5YTHNXcm5kcHZ4V3FLOUQ3ejhVdjk3RTZPNW92M2dZQzhhczQ?oc=5">Better Robotics Stock: Tesla vs. Nvidia</a> <em>(4)</em> — The Motley Fool, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMS1lVHlidnV4aTFjOUZESWpkdUM0bUU0OU1UZ3V6R1c4cEdGYkszelJyOC12X1NmZ2lIUzRPRkNjVVNucGVxSXJYRUY0N0VHSEF4YU03d0w1R1lRNklWUkk4MzNPdGtrWDdQQVRiZDFrS2JGNjNiOGFwSV92bVFRcnJZRmhqXzZX?oc=5">Molex Introduces MiniMix Hybrid Power and Signal Connectors to Accelerate Humanoid Robotics Mass-Production Scaling</a> <em>(2)</em> — AOL.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE5WOFFPSFg2ZG81UWxxYkVGVU5mRHVFeEl1dXdZVU9qQU5ndjlzTzlSZHZUQktwOW1LdnU1a3JqN2JXWWllOGhFNkxod2JlWVlTdkZWMlk2RTlhQkZfSGxQZnlubGxMVk00SUt1dHJMU0FmNTQ5ZHlBWlpaOVQ?oc=5">NVIDIA Unveils Alpamayo 2 Super to Power the Future of AI Robotics</a> <em>(2)</em> — hokanews.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBMNGpvcU0yaEdyTG4wSVFJbXFQc2stVEp1S3lEbnNyLWtLdnZobFJMa2xjamE3N2J3RWJrdXpnRkZySkFkblZsWXRzNno3N2lfcGJZVzhKNVJiS3hCNXU5T0dZM09SSUNmMklvZnR5djVNVFNp?oc=5">NVIDIA has released its AI for self-driving cars, 'Alpamayo 2 Super,' free of charge.</a> — GIGAZINE, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiiwJBVV95cUxQQ1VmaVNEYlc3ekRIQWVqY25EMGhKN1NGRDNPajNyZEVMWmNjMUVOdUprSzE0SEVodGdVUGxuRkt0LXNRd2hadmx2T3MyZENsQjVEVGxWd25VRnVyTFlFQV9UZVNxN1g2NTczcXcwRW0xUDVYWTF3R0RxSmV0M2k3YjBIMnVCR193MGNrTDJBc1BiVklVUmhWLU9MNGZDOEVHSUUwUjBPYXpnZ0kyMEVyYldNd0lncl9oa0tPeldzSjVEZXFNMk5GelBxQ3V5VGt2c2U1am5oSGE2cGloNlYyekhLZHltX3B0OHhkOHdhdE95WHJFVzVPYnRacDJqZkJwSDFocm5yYUhaanPSAZACQVVfeXFMT2k0eHMzaHVrUXFJcHF2M1U3MmVRZUJORkZCQ0ZQVThZLVhsVXFod3B1NXprZWFsUkNBYzh5Q0FlVUxlNkxIaWhjTDM1WTZpYlQtY1BYN2hqUF9iT2FscjBSLVp1c1NlRGU1XzV3ZFhPS3FZdUhTd0FsYmlwOUxQV0ZzNUN1NjZ2WGt2WTZ3QWZzaXB5R08xWTBwOGxyY2FsUkZwejZpLVVNaFdXd1JTTDhaLUZaZzZFTW1lZU55M05wTmNtS05ra04wb0YxVTRHc28tcU1LM2h0OXZOdWdZdHB0M2tmbk5STTc5cXdtQzZmLXdicFc0T0ZCSlhiM2RwVWpvekFMYmVKNWxmaGRGNE4?oc=5">U-Hub will help position Uttar Pradesh as a major deep-tech destination: Principal Secretary Alok Kumar</a> — ETGovernment.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBibFFCMnd4T2k3bUx4T1A1QzVoSGJJeDl3YWxuakhRU19GNWt4UXhVbF9WY0c4QVNZdVZLUEpBVGV5LVREQzR1SGxXQmlqWjZUNDNGVGJmVThncmkwbGQzMjl5RnBYZzg1bnJqUg?oc=5">Glassnode Adopts x402 for AI-Powered On-Chain Data Access</a> — blockchain.news, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMibkFVX3lxTFB0cm1YS1BaZFRpRHBJYWY0OW1GODctR1I1Y2VqN3BueW9kcEZidzAwem5Va2lnNVducFA5X0V0Y1VyYU5KenBfQ1ozUjlhOHZvUlNsbVJfUi1tT3pIbFFkV05vSl9KVXBWQkFzXzlB?oc=5">Unitree sets Shanghai IPO timetable, targeting a $5.7 billion valuation</a> — Cryptopolitan, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOQ28xMzYta0I1ZXNTRm1BT0pVNVJuSmNEU0tNTVN1cGh2dkwzenNtaGZhZ3RRbXBBS2FNODlwX01mNWhFeUJyZk5sc1NYTmhMYlFkc1UzVFZQTi1aS3hYb2pIUS10eU14Y2t1TkpMQlJ1MGFaQjhSdWlvZWpYU0pBdTREd1ZDYWpNOXNpMWR0RXgwLTN2VWl3WUY4ZTBZVHd2eW5QbTloUXJvMFlnUkx1d3BLYw?oc=5">Trump admin to review 'closed' AI models before release: reports</a> — thestandard.com.hk, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVmJ2Qm5fZzdCbzlrRVo5MzBSMjRTakFHUlFqNGhqQUZZcEtjQXg5X2psaWlONWtKbjlDc3ltX2dLU0ZHUUhhMFBZbTNtdnhMRldPZGZ5V0FqdlJuajNBLVFXMGRyclppeDNZZ2tUVXR4TkJHV2pqWWhZVFhVX3hFTktSLWhuRVc0UnZr?oc=5">Felicis Bets Big on Physical AI and Robotics Expansion</a> — AI CERTs, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPT2U3NkZ4NS1Kc1dnWGNzSndKMzNJcVZZMG1mRjgtRloxTC1FcXpkNERISmwxTmJjajVOUUMyT3V5U0VTR0FrMmxsNThaVHc0bmFNb3lTR1FrNHhEQ004dEo3ZmhkQmNXS2tjaVA1eU05OS1nMXRBQkFVN1JMRENkOE9tVnhuV285R0huVG8tSFVoWWJSQUtZVGlhOV9lTWtwdWtibzA3Qk9tY3hEVzBKbHFONHdqcDJmaW0wUGFEVEE0STZE0gHEAUFVX3lxTE9PZTc2Rng1LUpzV2dYY3NKd0ozM0lxVlkwbWZGOC1GWjFMLUVxemQ0REhKbDFOYmNqNU5RQzJPdXlTRVNHQWsybGw1OFpUdzRuYU1veVNHUWs0eERDTTh0SjdmaGRCY1dLa2NpUDV5TTk5LWcxdEFCQVU3UkxEQ2Q4T21WeG5XbzlHSG5Uby1IVWhZYlJBS1lUaWE5X2VNa3B1a2JvMDdCT21jeERXMEpscU40d2pwMmZpbTBQYURUQTRJNkQ?oc=5">China’s X Square Robot submits confidential filing for Hong Kong IPO: sources</a> — South China Morning Post, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPUWZVM0VhVG9sOWNNLXlnSVoyUG91TDN2dFpIc3I4R3FlV0drRExyRjJJSFNjcnQzMWYxRHF4ZWRrZjZ6VEExTzZud3pHU3ZENU1ZajJzTHR4alQzZkM4cEZMNDlvTzI1Q1l6Tm5UeFpVQ0NYSXFaWUkzTTNiY1ZTRWdpdC01eTcyQ19QMF9RN1VTVS1E?oc=5">Google’s Gemini Now Controls Humanoid Robots—And Costs Matter</a> — JournalArta, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxNSW81Xzd1Z0o1SDNkUGVHeGRkSlB0dWxCNXJaY2FUOHJYS1FHbjZRUC15bEZrSFlsVDdUdFJQU2dRUVFHbVJuMUxKWnNjUC15MTRKS041Q1F0b0thOE9HeU1qSEFqdWE1WG5QTVlKSFpJeTZyQS0td2dDM1dJS0xpck5YX2hnWnR2d2NxMzJEZlI5QTJnMkl3bkNrUmZqeGPSAaQBQVVfeXFMUDQ4RE1neXpvMXJUM3FMdWZZZ19TMG9KTk1SbjBxZ1F1aVNEWmV2aDg4NloxUllfSnJxZS1ZWm1ueENueGR2VnRIeXdwUGJNNU1tY2NvcTQ2bk5RMERZZ2NjeWxzUjRTWkkwei1waGVyMTZ2RHZINFZkcHBwVzJJTlptSVFSb0ZBdGFHeWF3Z1BoUklOVVVLY1lzVC0wN20yZWpzMHY?oc=5">NVIDIA Releases Alpamayo 2 Super: A 34B Open Vision-Language-Action Model for Robotaxis and Autonomous Driving Under OpenMDW-1.1</a> — marktechpost.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE15a3hOUUlUeXR5ZUdpblVxbnlQZ3dJTlRvc0UtYTNPOGdHN3pJeUp2VVVpQ1k1VHlhZEJFNTN1Yi1OenBWTXc1M2N1Ti1hYy02M0hJ?oc=5">Data Shovel Sellers: Raised 17 Billion Yuan Financing in Half a Year - The Most Lucrative Business on the Embodied Intelligence Track</a> — 36 Kr, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOSFZkTng3dTFXcXh2YlZQTV9XT0JXM2NJRnJPcE1wMFB4VmduNzBpdy0wZG9yd0J4cllVTnA3b092cVB6elZtNUpneHBhS0VmRGNfR3JHc0RLcmkzYzlBTW45bFFkZkVVR2NhTGVGaUluWWhIMzE4NVpTQkotTExaWFU4VWRFbnJuNlhnaE5CM1FkN0N2X1VMYkdTWVlad0lUendld2pB?oc=5">XYZ Robotics Advances Physical AI Through Real-World Data and Robot Learning</a> — Macau Business, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE13Z21pbVR5czRMTEJKTUJ1VnU2RTE1Mko1SGRpbjNYUENFbGtabjliZG5zU0tKMW0wbHFSVzVneHp6RzQ2WGxJUGVLMW5kcDhTN2FRYks0MDRCSTJYbmtzRTBQakpxLUxrZVBIVFZqVnFLbmpKY0E?oc=5">Jensen Huang Names Musk as AI Frontrunner: Computing Power, Data, and Robots Form Three Moats</a> — finance.biggo.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSktuM3RWaW1RZ2QyRmxjZnhrQy1qNUdnZjZJa2JYNTlJaHhpalJ4ME5BbzlXclFYVmFVaFdoSUl6TVlnbVBZQjY2MkJiYTE2UWZLaThMR09WM2tObzN5ZThTVXVuQWpfMk9JS2ppbl9jb0s1a2NJaHpSLVJtWWtibU9pWHVLb0Q5?oc=5">NVIDIA opens AV reasoning model to robotaxi developers</a> — IoT News, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9xdU52ejJkeG5BUVVxWUV3WWd1VDM5QjRqV2lNa0lWejdGR00wNmNJV0lUbHVMMldjMWx6RlFERW1kNGw5Y2JldUNFY21KNDAxQVlSbnM3LTFQRlFsNl8yRGtTNG5ROENHdkV4dHR3eEtaZw?oc=5">Google's Gemini Robotics 2 gives robots more human-like movement</a> — YourStory.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMieEFVX3lxTFBYWG9mUm9kSDRmSXdlR2s5c0t5a2tRdUVjRXM1U3ZEU2w3cC1NamxiQ2s1bGcxUS0wa3hIRkU4WXRUY3IybEU3bWVhelVyemdVSUo3SERFTWJJSnAtSjhKUk55X0F5ZFZtTDhFSFBBNnFHcEkwR0Fabg?oc=5">Fujitsu, NVIDIA make moves on physical AI</a> — Engineering.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNNGpjay1sS2tQa2JaMFVGdVdVVUpQU3FNRWdSWkR1TjFqSVZ3OHNSZTRqaTF0TnotWkVUWjZrTEpTajBlbkJ1Z3YzQ2pSaTJ4WDFHZHJCMXJmMU1IZ1BHSndxWWhrelRxTGQ3M1Fka05PWE9mNTYtaXdMam1UdVI5NGZn?oc=5">US bans robot hoovers and ‘quadrupeds’ amid panic over Chinese humanoid robots</a> — AOL.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQWWs2RWVEUlBlbmk1bU5QTWIzRGpkSW91WUszeVBCWDRydy0tZ3hsS0JjeVFqQUtkcjdDVjVaS3VBUkhZT0NYWllrWkFmTk11UEZkWUtlbFlhcVFzUkNpMS0yQ1RVNHVOT0hvUFRsUnlLRzlncjlPWk94TUhFWEJqc1Bpb05kR2ZzZDJCOWpneHNjNXlQU0pYeG82V1JSSU0?oc=5">Setting the stage for effective and efficient physical AI in healthcare</a> — Healthcare IT News, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxQWkRMSGJpeHpXSWp2YURqY1Q4cko2eVJONlZNMUJwZW5Vd3FBekhtOWpOQm9pTW9vTjdyd3dXUEtyeDVDcmRGZy1VZHNGOFV0OGhzRFFjQkhVUGp0UEpTelNjNFE3UDlkNEllR0NsTmRQa21lN2FZMENwQWNfZzFCWDdtRWxSMDA1T2haOWN6Uk1SRWxIaDViYkxqZHYtT1dUa2JhbEpTbmV5bVd0eVBzaXN0QTUxSG9ESWVvVV9vdmpaSFBfbGktbmVEZXRXNDhCWmdyUkJiZlRUV1RROTJwNGt3cGJTcHFieHlGbg?oc=5">ACE ROBOTICS Unveils Kairos 3.1 and Expands Its Embodied AI Stack from Data to Deployment at WAIC 2026</a> — usatoday.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5ZOFlpWV9Dak9xR1hIZEFlNmJZZmQ4TGZXUENvV3hRMTBSbW5ONTdqcnJEOHp0LXk5dkpGYTFJRTc2ZGM4MmwyUzhqTVc1SWE5V3JraXdsS3dBYnZLU3VDTFhUM3UzTW51amFnRWhZZFRseWFpMHc?oc=5">China’s AI startup boom shifts focus to world models and robotics</a> — Crypto Briefing, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WdDd4SDlXazRwVWtZSG5OcHpmTkV0XzJFUDU3VnF3ek5RdjYtTktKLXdmUXY0c2MyVDZ3aXY0dTJyX2daaWJoQ29SNkE5T09QbWFJ?oc=5">Realworld partners with NVIDIA to create humanoid AI standards… Sets out to build the 'Dexterity AI' ecosystem</a> — 벤처스퀘어, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMlQwV21Nc2NvaXAtY216YUF4czNPUk1MRUpLbU53a01ETjU4VFZBSkx6QmlOUzQ1bUVTZ3Vmblhhdzk0YkpuTUVibjdCcDMxWURhM1VqVFBMYUxWMmNKWWpMMU5KZVB6Q0xxWHZ0enR6SVBtY2kxMktnaDFPMy1FM1Njdm05dlFLbThZQUQ4QWFIZFVfY2dNR2J5SHVrRzRMLVgzRm41Q245eDlDOVJFYW1ieXgzeklySC10bmg0dVlWYWM?oc=5">Physical AI doesn't have a technology problem - it has a business model problem. Industry blog in Forkliftaction News</a> — Forkliftaction, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQaWZKVkYxbU9ndEVHdE9sMk54WWZFVkJsbXNjc2tlS28tYWpsV3V1QVlXOE9hZktyZGxUeDJkUlBsRnViQkxXZl9YVllpMTdMNTk4R0dlLTVzb3lPSGdLMGRGNWFMSmZubG1IMDlqd2djLWI3bVZta3h0UmpLc1RvRk5sM19VM01qV0lFN3NpTXVJR25SNkxZSkMwNVlyeUhVWE52Z1QwOG50LTFwMEpPYzk1UnoxUQ?oc=5">Nvidia and Hyundai deepen AI and robotics partnership</a> — Investing.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPZDRaREhBY3Bmc1pwOEduMnRJUXF0aTY4Y2ZYLUJlWnMxRXFvU1lPemhMdjhUVHY3M0w0RzY2bmp5M0doUUoxLVI2QnJlQlhnNG1KVWtuZlJLc1VPZ1pEUVduQWpYcEEzNVZvMnR6eTlkS01iN3JZRXhGR1NKbXhoUk1yMXY2M3dsR1FqS09zWldtRDFkN0hSSmNLOS1lajFYdXNF?oc=5">After mastering pixels, AIGC delves into physical laws and embodied action</a> — thebambooworks.com, Aug 06</li>
+<li><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxPd2JydFNoaUtzRFdWcktoVUU5QXhJNDZQQ25Ia1lsTEc5LWUyekNHN1A4THdDaUNqckR4S2JYOExhYUVmc282UE8yQzduS1R5LUR0SEtoRXhxV0FfUzFMS3dmS0lFQ3ZHcHNRYm0tTmhZa1FUaTFnMHdIV3ZxMXBVOWFR?oc=5">Westlake University's Yu Kaicheng Builds a Concept World Model and Speaks for the First Time</a> — Pandaily, Aug 06</li>
+<li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUDZadl84U05ja0lvUjZqQXhHRU1EaGtDaGoxVGRCeG1pV1kxSVA5YVRLaTUtekd4WmE0RTRxeFFmWXM0UHFBcDdTalRJSFp5TnZxZFE2cjU4QkZmY2FWSzZfZ0EzSGx5QnRkQ29laUZLY0pFRlg5QThKU21Gbms0SS1CWUItWUowNDU0OHZabmtaM2RWUU9DYnB4YzNCVk8zWDhsYkdLZTlWYjI1RUJhUlo4ejVpOENCYjA1SWJ5a0Q?oc=5">Google Reshuffles AI Leadership as Demis Hassabis Takes Alphabet Chief Scientist Role</a> — analyticsindiamag.com, Aug 06</li>
+</ul>
+<h3 id="humanoids-35">Humanoids (35)</h3>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNeG1GT2dpeGdzcmc0eksxRENTRXBtOXdua21wdzM5Yk9IaXlqRTZCVmc4Y3RrUzRCZmtaZHJWWHA0X2g3MnVQY2RzajZidG9UUHVKeDBvdGpvcTRqS3FEOHpwVGsxS3hRcGc1cElxaDJDY05JcmwyekdNbktQbVNvRS1tck1kdk9zbkNlZFRabXN6Z1FXYXhiazlWVkx2eU02TmJBWUR2NnJvdXpfUzRUeU9QRm5VQ0E4NWlWWVRhSnVKeHVSVUE?oc=5">Top industrial robotics plays for the physical AI boom By Investing.com</a> <em>(2)</em> — Investing.com South Africa, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE50TTk2WDl2Zy00emJXTmRNN0xoWjNGaWxnaWQwRDJLamRNMVVTZ2hrblBJcjhyWmxrZXdKOG1RM1N0T0hvYnpKM0dkS0FrVEIwQ25nMGt6YzJmOWZrLUNPM2pn?oc=5">China’s Unitree Robotics kicks off STAR Market IPO pricing; valuation may top 109b yuan</a> <em>(2)</em> — Global Times, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQMUpzbk5pblpvbnE0d1lxcnp1Vl9FT2VQdC1IbWQ3eENJcF9PejhfMVBrUXBZYW5ldFkwY2t3SHBKTlJ1eDBOdlJrZjBXaDl2MjAxV2c5ZnliQnRyN296eU9Gdm9jQzdIem4wUWNRSFBEU1lnQk5ISkpfUzRyMFFpdlpZQjU4ZHR0aTR6SHlXRzl0bXRMTEFfWU1SanRmYXFIckdXWlNwYjJ4cFlSS3dUU3p1OVdCUQ?oc=5">Bandai Unveils New Gundam SEED FREEDOM Cavalier Aifrid METAL ROBOT SPIRITS Figure</a> <em>(2)</em> — Essential Japan, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxNQ2h5cTVHblU1SWoyTGVCNDlpRUc0NTFqQVpqWU14TWRib3dteXFlVlVCeWgzd2RveWRmUFhYVnZwTW8tak5QU0pPZUJ6QjBLbThkTTNqcGtCZnVXbmc3bTY0QnJIcEpua01NR2RITDNtYW5QVmVjRmp5VDV0MTJJRDBybWs3TnZUMXJ0ZU1GOXBWUm5XanJZ?oc=5">China Humanoid Robots in 2026: Production Boom Meets Deployment Reality Check as AgiBot and Unitree Lead</a> — Pandaily, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOSURnOVN6NTIxbGZoakZWaXltX3kzeC1sVm93SHdWTi1sTFdGejV0c0pxWFVla0pmQzRqYXFUWnloSXZ1OUpaZFVZVEpfdEpEa01jb0xzc3dBYUlZR2VabFZobTVkLWY3RF9WYWhUV3A1c2tEa183d2VCUGZkOXE0VWZR?oc=5">China's Dexterous Hand New Top 4: From Demo to Mass Production, the First Tier Solidifies</a> — Pandaily, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxQYWRRc2h6MlNQaGdtVWk4dGVHajBGU1Y1SVZXcDVqVTF4S0cxclVsY1BhbmdodHFHTkppSC1ZX2hDajgtMHBxZ29ISHJ4RDlwU2R0aUpYZ1FEQUh3eWVCcHFHUDlVb00wQ0pERU1xUUJEVlA4S2lKems1NUwxYVBfRlo2UERNR2lkMWlUNEpzbUhaRHVrb0s0d3VIazU4eko0VUZj?oc=5">BYD to Show Humanoid Robot in August: The Goal Is Ambitious</a> — Zamin.uz, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTFBmZEEwV09ES25GcEIxaHd1aUgzQUFuc3RVMVVQeFNldVRnb05lWk5HY2h3UmxDS3pwMEtvVmtzUkdsYjRpNU5oYnZB?oc=5">Tesla Will Open Model S/X Design Materials and Software, Further Shifting Strategic Focus to AI</a> — AIBase, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxONXVTUlVUeTA5MTBVRmpxY0p2SEEwUEZ5Q3JLT3dqTXJDMjBsSUs0SjZyNExRdURIb0RRZWFHdFpRd3FNdmltODNRclRoUnVPV3FrVFpaZFNfbEJ0STRuZzZ1VlJocU1sZW9JbzhpbGlUNU1kNnNLZENsYTMxX1EtSlZ1S1N4RjFHUExQWHdtMHpIQmNDeWdDOWFUTWpVdnhtSlpxTlVDMjBCcG0zRFU2T0VMdmE4bGN2U0xLUmh0OC12dW84YTRnMS0tTHZhUlMzeE5Gcg?oc=5">BYD's Factory Pivot and Robot Gambit: A Study in Strategic Whiplash</a> — AD HOC NEWS, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1PTWxCS2E5OGo5ZzhjZ05EMl9VbTdNZDRMclBBVWNGMjIzMWNKMWN4MVRJTUhkWG5qazFpTTlfRzVLeUQ4elpJR1dNUkxnYm93Wk41ZlNjLTMtSVBheXJpalZ4ZkdnVWNveXVsRUJxMkUybkh6VUVz?oc=5">Humanoid Robots Part 2: China's Playbook for Building Its Own Robot Supply Chain</a> — TrendForce, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObk9aVmJnV25pZXdsS2FfcnEzX01ERXFkNTZJdDNfempLeFp5RENmRjJVSkw3Z3I5WXlIcDUyTmZ4LUU2NVN5eld6V1daZzdPQjhGanlHNWJpYVd4QkpCVnlFV3JRTjQ0RXJ3SjVzWkE2VVIzWV9XZ3dSYWFUTnhDVUo3eWdzTG1lM181RHZRVVNHWDZXVnFqZHpQamFzVVhzbVNUb3VR?oc=5">Elon Musk Ties Tesla's Optimus to Starlink's Next Growth Phase - SpaceX (NASDAQ:SPCX)</a> — Benzinga, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOX0o1aC0yREtxZ296U1cybFN2aWQ4NDljNGI0eldLZW5RdHNaeWhmMFZzcWlBUWF0Skp4SFROd1ZwTUcyeFpIVm03bmdCWUxGUWNSZTZHR2lWZlRuOERBbW5ETmNiQmQ1TGNtSmtLNDVaSEdGOFdZb084azdqMmFYdDhTTF9ZSTlpREJLSFFCTzUtV2R1UjhPVGw3T3dRcFRRTW9aRFdoeldlNVA0QXB3aDRoT1NWdGM?oc=5">Hutchinson eyes embodied robotics market in Leju partnership</a> — European Rubber Journal, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPeE45YVRPSFhRdnA1TlA5alFQZFNnQWlvd05YdnNVR2thNXRTa2xrdlF4NllCQk9uYTlMdl9GclVhbUxYRFNxUWFnODNzWG04UmZiQ3loY1F5TEcwcnpRdG1lVi1KWkF4WTRkUnQxZmYtMmJZTTU4Mk1lZnVwdkZDRHZRdXYzekg4OXdYSHdYYXVjWHQtbzM1UjRSZjnSAaIBQVVfeXFMTzRPQzQ4c3owS0ZOd3A2aDdPVGE3dnJGN1g1aHB1YWtPV1lfQVFOUFYtaEtDczY3ZE5pRzFtNGI0ZmtMRU9ZcF9ZcE53MHhMQ254alZxUXNzdFJlU1VQSHoyMWNkeVZCbTZLczJVRmlRUVVuVFU2aWtObmNGN05BMndlUW5ROUxvQnRTc1l2NzBXa1ZFWWE2SFgtWlNWXzNLT2RR?oc=5">Unitree Robotics expected to be worth $7.4 BN after Shanghai IPO</a> — chinaeconomicreview.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNRUo1djh5SVBXMWxZOHV2czlrbDFneEZzNGFXVXNuNGQtd2NFWk5fRFA2dDNOSmhYV2NyZk82eFdtc0lwYXgtRkVoV2F4c3kyNDNkcUdpTm1uMFItUjBSVFF0NVlobkFDVWM1UXZ6UnJXcUl5aURHZWVoLUsyUF9KWV9NWnBmUkVYXzBfcDF1UFVYVWs0WkMzb0VMb25Fdlk0WVZuSUtQbGhfMTZDOFd6N182UWZvUlBMWHZOVWJ2UWVNQQ?oc=5">Jensen Huang Says AI Is 'Control Plane’ Of Quantum Machines As Nvidia Launches Ising — Quantum Computing Stocks QBTS, RGTI, QUBT Soar</a> — Stocktwits, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOUWdXck94elBnSldrWEdNSVZaYXVtQklrR3Q2akwtVlc4ajFBczdrUDloUjNiU0xNQXVuMGpBZ0NWR3F2RmFXeFFpZnZQV210bjlObXpVQUxtVXdXdGRjRnFKeHRaU1dnZkg5MDNGdVNINkNuZVpRNlV5ZVE4N0tPNW1aeUVzbkJ3QWJzZlhzVUtXaHVJNjZ0aG03ZDN0Sm9yVVlMZ1RCN254Z1BreTdYeU1WNnFUMDFhM1d3ZEdSWDZVT29KVHJHeW1tUQ?oc=5">Chinese Robot Maker Unitree’s IPO Prospectus Reveals Heavyweight Tech Backers</a> — Caixin Global, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE50TUdSV0pHd0NjRXdDQ3FXM05PQzFhS3VSWExKVmhOcW0yMnJxdmlkOHk2cFV6STk0UGFxWGowd2RSTzBkZDRYTWd6QU1MV0ZubkhWbUt0d0JkaU5CRXBCeWdCdlRmc2daT01CU0VaeE5MemRMUWFWMFBJdmxZdw?oc=5">Schaeffler targets 1,300 job cuts with early pension push</a> — Automotive News, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNMlNCN18xbEJMSkVfTkpxdVhZUXZ6M245aUtDR0FRRjNDM0VkcmptS1pnWXplNTVZTXNLQnlzc0I1MzBhM0dZbHJxcUxjd0FyX3V3SVNBYnVDb1lfRTJPTDIybDh6VXkyVlo2RHN6NHRSQkxrTGUxWmdCUTA5UXY1TzZSUnpDN1ZKcjZteW1XS1ZYcWdzd1dLdA?oc=5">Schaeffler Bets On Humanoid Robotics While Cutting Costs At Home</a> — Finimize, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE1nbUdWd1NZMnVkX2h6bF9sczJGYkZocDJldW9wck1lUzZuVUpJdm45YmZBOC1DNlE5Wk9YYVdBeXlNVVBuN0kzemltSElHTUhkek0yNmpNRFRmZmNoVXhwalM1VmVVcGJLd0o5YVVoVVg?oc=5">ROBOT ROLLOUT TO CHANGE THE FACE OF CAR MAKING</a> — PressReader, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxNV0RLaXMxZ3FzbjhEeEFaTUFPZFBnRlVWcFlsdnFIYTFUMkoxWnQ3b3N2X0R1c2pkaGFUd1cwQjNBMUM4NVoweVpSOGJVQ3hncFpFVjFqeHNkcURvOVhWWkRzbjd6clpETGpxTjF1U2FEZ1psNVk4OEZfOXNrNlRkc1FSSW5hUXZ4UXZnMm9VRi1abjIzRmY0aUlsVzM2Z1NzZ1lGaDRXWmdYaHpiVTVpcEdB?oc=5">Bridging the Gap Between Robotics Design and Deployment</a> — Robotics &amp; Automation News, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxOLVdwT0xUeXhwbm9uc2RYSER0ZUw5dkxGa3lSdUxBMmhrSFE1TW5jcG9xNEZyOW9tenRkRVp4cDhEVHNRWEdaNGdoLWVVSFBBN0hXYkI0X1NidTQwUkx1SFVEOU4zT3M2SVFUY1RtVnFKZTdMRDloODh5azVveTd4OUNQSGRDVWdNM3ZHaldiWGFvanJram1yWF9NaXZIYl9EdGVhal9nZ3VyZWhmUlBDaGkwajdSdUJ3VjJCbS01YUFBbFU5N3ZjdWVLSXE2VFZDOV9hLTVOQTQ?oc=5">BYD's Brazilian Ethanol Bet Shows a Carmaker Playing a Global Game of Chess</a> — AD HOC NEWS, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQaTA5a0Exa3JEeDFxOURJbm9CTXFCU1BLbzlsa2xDZWtDWkpnbFVEV1AyUVRJZlREUDZYTENmZHhNdmxFNmk1bklfVVN6NEYxeS1UWmlpRnVrb3hHaDEzLTdoekx2dW1JWHJUR2EyWm1VVTQ5eVp3UlRvenVYRWpwa0t4dDVHN2hr?oc=5">New York school pauses humanoid classroom robot pilot program</a> — AOL.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMijgFBVV95cUxPZ19qNll1eTkyZ1p5MWp2N0RiZVNGOEM5WTJENlNsY3ZFVjBiZjBWdGtoa2FyTlJudzAyZHZoRjEwbkw1d3lrZnNaY0JIS01uWWhJM3B2NDFlcFhYc3JFZUN4TVU3a3lRNmk3ODItVzdIU2pSeUtGNmV6MFpfV004eVZsNmtiQVkyWWp6VXBB?oc=5">Mitsubishi to mass-produce 1,000 humanoid robots monthly at unused engine line</a> — Interesting Engineering, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CMVA5eE4td0NzcThYQ0VzczhzSzcwQWRTTGJ2UVVUZEZvQXgzbksyVXQzMTRXOFRoNC0yVVl3dXNKNVgtMXZZektQYVpZbEVzdGY5RjgtVng3QkxPNmh4Nk53?oc=5">The story of China’s ‘new new three’ is only beginning to reach its climax</a> — Global Times, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUFFaanRoTGtsM3VkVHFaLVpuNXJfaTE1WFo0SC1pRVBMbVRoZGMxY2pJTVFaNGgwMkhCY29sNENFbEs4ME11c243VHd6T3JKUXhORGFhNk4ybHFjcVZ0Tjh0ZzZWNHVTMUlBMF9ucG4xYmRDNEt4Ml9sczJsTkNGeHltY3BiMl9wUmdYUEl6eWR5andnc1hCSzJCWi1OZVUxX1p5N19VWWU4aGdpQmZzQUVNWFl5OTVXcmZZ?oc=5">SpaceX unveils plans for an automated Moon factory powered by humanoid robots</a> — The News International, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOTEtya0daUVhVR2dBT3VaSV9TcnVUUGpEd3JSVlFmdkdLQWRlYjBJT0Y0cmJ3VlB4aDhVNnU2TFJsbUV0RU5iS3o1VTdOWGtkdkFIbUtRZDNvRVMtN3NaTW1NVDFIaHY3OUpqaHRsT0tSQWM5STJlM3RjTnhqakRLaGZQdWpiMGE2ODRnMkZ6NXl6aml6cDhESU1BWHhOU2dUVGZfNUhydjBka0sxNncycURreHk0MVU?oc=5">Robots From Avatar Robotics Helped Ship More Than 900,000 Products</a> — Stock Titan, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUVhLRGw3MWgxQUVZbl9jQ3o2UU1hU05vZDNSMXV0RUFsRW5ZMk1OdU1adGt6QzVyOExoNkxIQmZhZU9oWm1sS1A2RVhRZzB5QkVOeHZiZXgtTC1ucFhtWnUzaW9UZ0hURWs1ODlsZnhuSmE5RlBxUm9fZEp5c0ctLUhua1lpYS04bWxLSUtsemxtUTdmQUFWUV9ZWUw3VFRuSzZsRm0yNzk?oc=5">China Announces Sweeping Retaliatory Sanctions Against U.S.</a> — Supply Chain Brain, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxQWXVjczY4RG9BS0hPVHEwZFdrQk5rbjZsX2JMNGQ1VE5DcFRNeXR6dGRwdUViX2pnMVk4TjlwZlpoV1RDaGRCRWp6bERvQ2JyZFZwNDI5M1FYOFBKa1MzV0Q0V09hb2hadUZGaVBFY2dhY25fOFY0eGdHcGRJWFVrOVJ5U0ZOODNLM3c?oc=5">Transformers Finally Brings Its Lost '80s Cereal to Life With Optimus Prime &amp; Jazz</a> — Comic Book Resources, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNalN5QUl3b1ZHRmV5dXJfdkhBcUhuamVWS2wyQV9LOWpsTlhvRXM5UjY2MXVva1ZpOFh6SFNVRkJDV3hlN2pOczJfMmhPVWRzbTYwQTIwVUYtejJZNkk1dUcwd0xObk94VFJZYkRaeDZFMC1xRGV6eDlLdEo4NEk2ZVFwNG1Vb2VtTV9ERm8yd1BTZi0yT2VPSdIBmAFBVV95cUxNalN5QUl3b1ZHRmV5dXJfdkhBcUhuamVWS2wyQV9LOWpsTlhvRXM5UjY2MXVva1ZpOFh6SFNVRkJDV3hlN2pOczJfMmhPVWRzbTYwQTIwVUYtejJZNkk1dUcwd0xObk94VFJZYkRaeDZFMC1xRGV6eDlLdEo4NEk2ZVFwNG1Vb2VtTV9ERm8yd1BTZi0yT2VPSQ?oc=5">Tech VC Funding: Avatar Robotics, Faye and Mitti Labs</a> — InfotechLead, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxPR2Zjdzk5RV96T0pOWEtONWRzeURoazlCYllLZnh3UThXRW1FRmdNU1d3MkE0b3lzT1NBUThkcXpGR3lDOXBUM25wV0JWSW93NnNpd0tpY3h1QVdyanVzZ3pON0FXY2dhX09ZNkRCRjFMQzd1M0RnMXZlTjhNWTRIdWowWWhSZm9qRTJ6N3Flb0tqc0lURWJ0SDczemI4TmNPelJzWmlRQlJibTgzTWJpQ2dTVi1mMWZvR3VLaDViTTJBeWU0ZlJaUTNXR200UTA?oc=5">Elon Musk Predicts 'Money Won't Matter in 2036.' Is This His Worst Prediction Yet or Prophetic?</a> — 24/7 Wall St., Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE94ejJPQTdrNWVzMm5DNVh3RjA2b1NXT0d4RXJmbUhGRnV6aHZrLXJjQ1hXaDZkUzl2RGdteTJUeGxYQXlKVUNwcVoweWdkN3ZzcHZMMjBYRUstNWNDZHNOTg?oc=5">【MinebeaMitsumi FY2026 Q1 Earnings Call】PT Segment Shines with 23.3% Operating Margin, Bearing Production Nears 378 Million Units Monthly; ACE Operating Profit Plunges to ¥100 Million on ¥2 Billion Restructuring Charge</a> — finance.biggo.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxNeUtOVzlNTE1scmtMaW1ZT1oyaUtJMnFSUnprYldPRkVrZWVzY1ZMQUxDWnFUOHdQOURSbFJlalZWY3hIOWE5cU1TQTlySEp6a0Nsc1R5SjZQeHlxa1E5MXBrbkhWUTVTMXNjOHNLbFJuZHZROE1kM0hwRGppQmw1b1RCVTgwRmIyM1pyT0dUWWZPZ3R4QXhEa0diRE5kT3JYdmJTbmJsQWJZX2JLRUIzdlpPaDZsS3ZDbFlj?oc=5">Avatar Robotics Raises $6.5M in Seed Funding to Develop Industrial Humanoid Robots</a> — theaiinsider.tech, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPV1phZi1lMTRJcVBqalg5V2Q5MDdLNFRWVXJnd1B2NXV2M2lmRzB3c1h3ZFFEQmt4VGY0RHZHVUd5X0JuZnJsNFhTSVJfcC1KcGlNTkp1Y29hV3V3alk1eFFhUXlFSVl6d3VDY0x4M2xLTzI2amZJRFVzajRNS0JVUFhZampRc2t0UlFCUWo5VVcyRmR5R2dfZnRoMUVKdTcteDMwUlBQNTNab3JacUV6d3Jn?oc=5">SSE Steel Fabrication’s humanoid robot pilot program gets underway</a> — 10/12 Industry Report, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9uUUpUOUtzbGFfSVJhUjlOU0FEWS1TTmlKNzRTVlhJMmdrc0lVdWxYMERJYzlpcHUtd2x0ZzFJUGdfSUZ2eGstVTFHUUN5aFNPNUtBcFZPckdwZw?oc=5">FEATURE: Honda revives robotics ambitions after ASIMO</a> — Japan Wire by Kyodo News, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxPNTltNkNzNmkydmYyZG9YVE1HM0d1VFlCQTRBUW1fSzBhUlNPMlpwNXkwZ2tVdDJfZ1UzMEtjcXlwekdVZHF5VlMzWkVQU2ZMTlU3VlRqMHExMUpqZlNwa0hBT0FnSlNzRDJiSU91X01idkVJSjdXZXA4aDlUcUJtbDJ0ek1nVDZhYzJnN1NfZFdaY28tc1BRWjlhOEVvNU0tZkJtemVUT0prTTlGWllSVi01Q1pra1BvbVBsN2xWb3ZtOTc4N0hfMHJkMlhYUQ?oc=5">July edtech roundup: AI safety, cybersecurity and classroom robots | ETIH EdTech News</a> — EdTech Innovation Hub, Aug 06</li>
+<li><a href="https://news.google.com/rss/articles/CBMiY0FVX3lxTFBpYXlHdVR1MVQ2bTdvR0VIWE9OaDl3ajhncFJfLU5FM1BwZEhEYTNhRWxpNDhmdFExdmVSWlJwck9vbHBhSDhMY09IaWE0WFVkNkhaY2FrX0wzUDFEU1o2ZHBUdw?oc=5">Embodied intelligence robots trained in real-world scenarios in Shanghai</a> — People's Daily Online, Aug 06</li>
+<li><a href="https://news.google.com/rss/articles/CBMilgFBVV95cUxPQzkyUHFrTy1ndmNrb2gyTW5mdnR5clp0TDIwcjQ3Vm5reHE0eGF3Z3JFOTA3WFNCTEFBWkg3ZEdOamZxTlJHdllEVnQ4Qm5lUU1EeHF1d3lPN3hZWllNalhrd3k4MXgwT0R5X3QyUlVsT3B2V1VtajVJZnpqbGloMEFBMVJJakZhblVHeUNjNzFwVmQ0Z3c?oc=5">China’s AI-driven robotics boom faces IPO reality check</a> — ThinkChina, Aug 06</li>
+</ul>
+<h3 id="manufacturing-automotive-16">Manufacturing &amp; automotive (16)</h3>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBTTjR3TElrYnN3OVJMQ0I3RGM5Qk9yZHA2ZWYtd1c1b21ycG5ZNG1nU2pXSll0ZWRvVEhVTEx4NWw3UWxOYkZsMVk0MXY0cmFnWi1yMW4ydHA5MUdGQWtCZkJqeHRRX0kxREVyNjIyMHF1UWsxMXNZ?oc=5">Zip Chain Lifter Market</a> <em>(3)</em> — Future Market Insights, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTFBZWGgwbWVtdGs5ZlZPY3kxTDl1cGhHWWxraTcyR1ZsMkJoZy01RUg1ejJ0cGhEWmRNT2Rfd2xOMmY5MlMyOWgyV3RYX01aQjVXRUNmVGI3VFVIOTVKSDExUHRR?oc=5">Robotics: A microcosm of ‘Intelligent Manufacturing in China’ now going global</a> — Global Times, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxOLW50dnl2V3NiWVl0b3Q4SU5NRVpTZkpHdzJKeXZFYk5DQ3FzNjdKM0pXVDF2TXRQQzRQZEFVQUYtX252eFAtd2VEdzlpRG1mOU9LMU4wVXk0RldXaUthdlk1clJUZHB0WlFrWGgyS0pzNWxoQVFrS2lGSHEtTWJqc1Zuel9DdUdlWUI0bUdTem82WlBseTF3d09sa1gwTDR2R2Z0RnNzdGVNZnEyQS11V1BDaFE4RWwySTZlcW4tc1c?oc=5">Smart Roasting: Turning an Analog Coffee Roaster into an IoT Device</a> — Robotics &amp; Automation News, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBCUGdDdjZ0VGxxa2dtdjV3a2prd0lzRTkyb2lTOFUzWm9ZSC1zWjBnbkJ5SkZST0hIMGdwN0MtVmlDdzQ4S0Z0bGtPZ1Z3OHpMcmJOaXltcmxMczZaWTFsaEtaTk83M0xaSHN3ZlF3a1FudTZOOGpkeU15cmJta28?oc=5">Microswitch Assemblies Market</a> — Future Market Insights, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE55amtGaWZ3NUU0VWZncXdncl9heXRucU04SFpScTdmQTJEeGRfc2FVQ0h1dGVNTWpmQzVRdjROX2I0WVFLVU1tU0dPN3JweHlnN0N5VDk0bkVXZlNIeUN0UQ?oc=5">The Future Factory</a> — Auto Components India, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiogFBVV95cUxOYVVuNFBFelBVdnUtNkxFV19JQjhjZ1RuQWZtQ2N1ODBZdDFBeG14LXgtckpKZ0l0LVJmODRaRENNOGRFaUVBdnlZS3NoOWw0M0ZLQ1pZVDE3WTFrNThQZVRtUmNVSTViOTkyU0ZUbE9XYjlDbFdWZklqZGdpYkxWeVM1QnA0aHV5TkVPX0xFTVVhQVpBRGlKMWdLTlo3bm1Ramc?oc=5">Agile Robots Acquires Majority Stake in Bengaluru-Based XNG Automation</a> — pc-tablet.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxNX2haTTZMdGFPUHlzMG1NUUhWNEJWNTRhTVBOSlZjdWhULVo5azYyZUVPdGxKTHlsRi1hRU4wWGtjVlY3Tlp6UjlMTlFHZkNxX2ZobEFRQ0l1T25pR1pZR3RBcXY5aWpTUXU5SElaeG5UN0hFem1DRDVWNF84UkUxTFlSaF9hbG1hN2Vzb0hYWVZkaWRFUmFnQUtJa1BsNjlNdExvaEMyMndXV0tPNjJaelYtRXNsQU5oU3dLWE1NNG1XODFwMV9fMXVXY1Foc0JkcGJ4eUUzSURNVk0?oc=5">ResinDek® Flooring Supports Complex Platform Build in Middle-Mile Parcel Sortation Center</a> — Robotics Tomorrow, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb3NXa1NuZ2JEdWFKYlVYZ2tTeTdVQVFXY1VZdzlDbXphT2lia2dCb2U1ZmxaS01UZlhRT3gzVkRBS04yRVNhUUdOWW5WWW9teXZnMFRwYS1rNDRTLWMxME9zd0gzOWNYUzhPMGxsdERfc2pmVHFnYlBLY3ZPQXJXUGxFY3ZrMW9PenhlR21LZDl4VzAtR3RaOVdmRUVGWG9Vc0t5d0I5RFhPcGc?oc=5">Why robots are being locked out of British factories. By Nick Thompson</a> — Manufacturing Today, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxQVFQwTEIydnp1SXlHc1h3YjN0MXRveVlmZW12U2Z3SkdNMDdXSTRhQVNrS3lsTFhBNVJEcE1JenNMOTBNMUtPUVk2WTNJZ0dhX1d4VUhlVVY1UnhCdU4yVC13TUZISzZIQ0pfcC03RnR5anVqU2ljV0VlaFdnTFRnRFhIeUxfanpualFGYnJzREU?oc=5">How To Build Your Very Own Humanoid Robot</a> — ETF Database, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPT1lRbnlkelk0WGVxTmtKWXJmZEJ6WG5mLXYwMTRfeV95YWJpbjBOSW91RVdjNVNVUHk3OTEwVWw1TmU2WTZFWGxtMkw5Tk9fcXdESDJyNUJGcVZZZDVXRDZlWjNYLVQyWHc2bDVGNWVFaG9rNjFOR1ZjdXZzZk8tYU5nOS1jLWgwUUxfYmtUcHA0Y3ZfenRTYmtiNlpNMTJSQVZWWXMtWEtmaWV4MGFVRHEtcnRScHBuLUNZMHI3bElnZHl3a2JSdTYtUQ?oc=5">Korean Welding Robots Certified to Navy Standards Operate at Arleigh Burke Builder</a> — Tech Times, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxPWmZTQUNUUlpubzBvX1J2anZWcXFRakRFblI1elNabmFtTC0xTXlESDlXTnBrSUp0Y1ZPenlOOWg1UzU2SWtOWjd2Y3k1SGtvaGp3MjR1S3VkQmlpMGZ6SUgyblFrZW5xeUdVVmRxaEtfQ3hRTE9CaWRncWl0Z25PMzNZYS1zLW5ObXVLY3g4UTZOZkJ5R1U2QXhQYjNsWWJoQ1JEWmM4MG9aNE5zVmFzV3JBSW9CT0U?oc=5">INLIF Soars Ahead of Critical Shareholder Vote</a> — Carroll County Mirror-Democrat, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE02UkNpVUoyS291Q295N2ZGMWpBTXBsSlR3ckJOZ2ZlZEZQUDdWVTZrYUtKeUU2a3duRW1jTmx3eFBlSGlSWXp4Z0t2UGU5RUJGbk5pRzlidDUtbXZtT1BVQUQ3SE5ZX3ptcWtVbXRrZUpTMmhoQklQcmM1Zw?oc=5">Pin Gear Drive Unit Market</a> — Future Market Insights, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxOUFVJYzB4cktLWXdwaDR5cGRBUkJmMGJ4U3BCbTR3eGdLMldzZEdEQW94dVk1ZUdxYTV3cGhOYVBZMDNaR3ZVa01rMnpWVGticVFTajNzbDVNSFBhNXljV01ZWE5PS1dOUEVmSXRQcjlzMlJhMmdsQVY2bWw0U0NnemlPaUplaGY4SWdBb3NZM2EwWjkzZjNsZF9yb2FVcUNZa19UNW05M3BWR2lIVzR0SEowYmtqSnJqaFZtM2MzdkNyQUtFQXdIV2duZGczZFlFZE16M251RDhlVWVnc0E?oc=5">Vention and FANUC America unify industrial and collaborative robots on a single AI platform</a> — MarketScale, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMikgFBVV95cUxQU3FZbjhUWkw1b1REYUI5ZzZuY2kxVjliVTMzb2l0ajBRaF9aZWdqUWZIV0ZLemp5eGxzalhMdHBJSGpSc2xvVXZzT3REOEdndGJOZ1cxSTE3S190a3JLbjgxY293aHE0SU91b2lsZjdaUy1fTHVlWldoMmpsY29fNGdzX1Y0VnJQeG5fLThfRG1kUQ?oc=5">GAM Enterprises to produce Schaeffler’s PSC gear reducers</a> — The Robot Report, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi5AFBVV95cUxQT1p4LVBOYWNKMHdvejl3a3VMNnIybkVrQWQzSUhzcE45NjAzUjBJcldEN1hCd2JYVzlPbGhoVWdMMGI4S3lpUXhfZFcwdzg1eXpsSlJldU4zY2x2dXhub25aVUotd0lid0Z2SGo2UHh1bGw2MHhNNlNrMG5pdlZHUnQ0N3pva1IxeDRnc2VlTk1LNDV4Ml9NbjE2WFVaYXY1OGwtTkQ1MVlUU0djTXVzdDNTRVVDQkFSNmI2Qm9SMmNlNjBZV0hjMGVXVjFxcV9NNTM5Y1VGVlEwTi1Xd193N1RDTC0?oc=5">Sony IMX900 PTP Synchronization GigE Global Shutter Camera</a> — ACCESS Newswire, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE56NHo3V3ZINXdpdS0tNTE1OVdfR1VEOGJWTWNKVnhicWhZOWJxVTlKR1JSSkhWRXZWMUo1bXBfTjJHX3pYbmFBTGZWZzRmZmpGdDhDMkw5N2VaeHo5Nm12d05WQlQ?oc=5">"T-Robotics Diversifying Portfolio into Glass Substrates and Humanoids"</a> — 아시아경제, Aug 05</li>
+</ul>
+<h3 id="warehouse-logistics-fulfillment-6">Warehouse, logistics &amp; fulfillment (6)</h3>
+<ul>
+<li><a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxOQTdxSHd0NVcxeTIwRHNqR0JjZTBnWnR4eEtLV1NFRTd2Um5TdlJMTHNsN0ZIRm1FcDhlWFZscTV3UW8xTUUycTdHbXJNR2c4c2RWVjNRZXJsekZZUjR2aUREeno5bWZiaHlWTW9STTJQakZ4Qnoxb0haOEhQY1poU2NxMUVLMjRycWN0c2J1M0ZjMk5MclJmcDgxdS1WYWJtVWVHbmhxNUxiZzU0ZVhkWU5IcTlDa0xFSEVTRWxFQ0ZsVk0?oc=5">Video. German police deploy bomb disposal robot at airport after drone find</a> — Euronews, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMilwFBVV95cUxOc3YzSG9jeWo4Zkx6YnYzMHRJdklFdHM4bzdPYjU1V0hLOW5EU01LdkNJZGZMRzUwRTJlWkRQc3ZOdDRyNXdyRmEwR1dpQ3kwb0FqcWF1eTNpUlF1M2Y3aFVCdFJJSGZLUkxnLWZnd1MwVjd0UUxEd1RBSHp3ZlJYS21yZ3VjUmpYLS1BaDVwRHZPTUhLYm1J?oc=5">Automated Podcast Episode: Andrei Danescu</a> — A3 Association for Advancing Automation, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxQdDR0VjJqZjJiSjNwSTRtcTRod0lDZ09RTktNRTREWE9DUzhhWjZFT1kxN1k5YmpCNThDc2hkRTdPSTZuUkpRR05SUV85enVkNVRaWjZhZ3REN2JvNDFUQUxaSGNzR056S3VBaV80QlpDa0paSENic1lVMWUtRFBpdE1vUEFVdEs5bVNWZ1VfTEpPbjQ3b1o4UkJXRXQtTjhkcUJfTG55V3E1SVJPdVNpc1psWk9mX3EwdHBXVmI0QU4?oc=5">Symbotic faces earnings test after ARMS acquisition, prior miss</a> — Investing.com, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMi0AFBVV95cUxQYkYxeVNqSmVOS2JwMGY3dFVheVVTMEdVblhPYWRKRWRxY2pUU1Zqd1dOVEhaNmMyd0h5WUVTR0F3dS1KZW9VdEFiQ3J4aGJSV3A3eWlQd0RYSUkyTmVBN09zUWwwQ2lqS1VjbnhxcFo2MFRnWF93OUtGSThfbm5lY0NXWjZ1TlZXaTRUWGVKSnZyMFcySW9MVDlDRnZod1dYVFVOQ25TbkppUjFXVm9fYWdpZEhBTTNZLWJ2eWpGcjk5ZWkyVnFTeTVIYWJfSE1I0gHQAUFVX3lxTFBiRjF5U2pKZU5LYnAwZjd0VWF5VVMwR1VuWE9hZEpFZHFjalRTVmp3V05USFo2YzJ3SHlZRVNHQXd1LUplb1V0QWJDcnhoYlJXcDd5aVB3RFhJSTJOZUE3T3NRbDBDaWpLVWNueHFwWjYwVGdYX3c5S0ZJOF9ubmVjQ1daNnVOVldpNFRYZUpKdnIwVzJJb0xUOUNGdmh3V1hUVU5DblNuSmlSMVdWb19hZ2lkSEFNM1ktYnZ5akZyOTllaTJWcVN5NUhhYl9ITUg?oc=5">Symbotic (SYM) Heads Into Earnings With A Growth Narrative And Undervalued View</a> — simplywall.st, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOaUF2ci0zRTFzX2pDQ3lwSFdVMExWRFBUeGJPRTlrelIwbXZIQ29hWllzQmVYZG53TnQwX2o2akhoNEU3Vl80Q2s5R3FMSzhLT00tNFRrSi1zUVVrX1RXWVBUOU45WEhjRGI2RUJtRWZJU2hTWjZERm1lZGMtTF93bFBLQ25QVktiaWdRNy1FWWhSTEwxaFN0ZWxUUzFhcFp5VnlJNlFaNDZ1TkdzTDhReE1tVjdNamdyS1dZ?oc=5">Symbotic Q3 2026 slides: $22.5B backlog, profitability amid caution</a> — Investing.com India, Aug 05</li>
+<li><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxOTmFUTWttaWNmTlQzT1FJbGNESEJ4N1IwZEl1SVNqNWJEc3puM1pRd0QtTnI2OTBLeHhOUkY3eWZjMWZkY1RTWTNVSHVoY3Bzb05vcHFaTlVFT3c0RVBYbl85Nm5WUGxnZ0UtWWV1M2NhSEJKMXBUWkQ2c1dIdkl2Wi1pRmQ4Wk5WX01rYXd0enFURnRZWi1xOHNrRXZuWU5tX3Fsc0YyZTBwVlhFX0xOc3JjWHg4U2c?oc=5">Symbotic Q3 2026 slides: $22.5B backlog fuels growth, shares dip</a> — Investing.com UK, Aug 05</li>
+</ul>
+<hr />
+<p><em>85 items from 73 outlets · last 26h (first run — no prior watermark) · generated 2026-08-05 21:27 local</em></p>
+<section class="rl" id="rl">
+  <h2 id="run-log">Run log</h2>
+  <p class="sub">What each run picked up, newest first — so you can see what
+     landed between any two times you checked.</p>
+  <div class="run cur"><div class="hd"><span class="when">Aug 5, 2026 · 9:06 PM</span><span class="tag">This run</span><span class="win">last 26h (first run — no prior watermark) · 85 items</span></div><ul><li><strong>Robot foundation models</strong> — <a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNWlBCWWJjZWJJd2ZsbVlsRTc2VkVxRFlDMFVRSFB2WVo0cUxsTFNRZ2VIZDZETDhad2pGX29Eb2o2WUhodEQ4MjJEMEFDOGZFbDFrRVVFOEREVzJnRVBnQ243Mm5YTHNXcm5kcHZ4V3FLOUQ3ejhVdjk3RTZPNW92M2dZQzhhczQ?oc=5">Better Robotics Stock: Tesla vs. Nvidia</a> <em>(4 outlets)</em> — The Motley Fool</li><li><strong>Manufacturing</strong> — <a href="https://news.google.com/rss/articles/CBMid0FVX3lxTFBTTjR3TElrYnN3OVJMQ0I3RGM5Qk9yZHA2ZWYtd1c1b21ycG5ZNG1nU2pXSll0ZWRvVEhVTEx4NWw3UWxOYkZsMVk0MXY0cmFnWi1yMW4ydHA5MUdGQWtCZkJqeHRRX0kxREVyNjIyMHF1UWsxMXNZ?oc=5">Zip Chain Lifter Market</a> <em>(3 outlets)</em> — Future Market Insights</li><li><strong>Humanoids</strong> — <a href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNeG1GT2dpeGdzcmc0eksxRENTRXBtOXdua21wdzM5Yk9IaXlqRTZCVmc4Y3RrUzRCZmtaZHJWWHA0X2g3MnVQY2RzajZidG9UUHVKeDBvdGpvcTRqS3FEOHpwVGsxS3hRcGc1cElxaDJDY05JcmwyekdNbktQbVNvRS1tck1kdk9zbkNlZFRabXN6Z1FXYXhiazlWVkx2eU02TmJBWUR2NnJvdXpfUzRUeU9QRm5VQ0E4NWlWWVRhSnVKeHVSVUE?oc=5">Top industrial robotics plays for the physical AI boom By Investing.com</a> <em>(2 outlets)</em> — Investing.com South Africa</li><li><strong>Robot foundation models</strong> — <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMS1lVHlidnV4aTFjOUZESWpkdUM0bUU0OU1UZ3V6R1c4cEdGYkszelJyOC12X1NmZ2lIUzRPRkNjVVNucGVxSXJYRUY0N0VHSEF4YU03d0w1R1lRNklWUkk4MzNPdGtrWDdQQVRiZDFrS2JGNjNiOGFwSV92bVFRcnJZRmhqXzZX?oc=5">Molex Introduces MiniMix Hybrid Power and Signal Connectors to Accelerate Humanoid Robotics Mass-Production Scaling</a> <em>(2 outlets)</em> — AOL.com</li><li><strong>Humanoids</strong> — <a href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE50TTk2WDl2Zy00emJXTmRNN0xoWjNGaWxnaWQwRDJLamRNMVVTZ2hrblBJcjhyWmxrZXdKOG1RM1N0T0hvYnpKM0dkS0FrVEIwQ25nMGt6YzJmOWZrLUNPM2pn?oc=5">China’s Unitree Robotics kicks off STAR Market IPO pricing; valuation may top 109b yuan</a> <em>(2 outlets)</em> — Global Times</li><li><strong>Humanoids</strong> — <a href="https://news.google.com/rss/articles/CBMitgFBVV95cUxQMUpzbk5pblpvbnE0d1lxcnp1Vl9FT2VQdC1IbWQ3eENJcF9PejhfMVBrUXBZYW5ldFkwY2t3SHBKTlJ1eDBOdlJrZjBXaDl2MjAxV2c5ZnliQnRyN296eU9Gdm9jQzdIem4wUWNRSFBEU1lnQk5ISkpfUzRyMFFpdlpZQjU4ZHR0aTR6SHlXRzl0bXRMTEFfWU1SanRmYXFIckdXWlNwYjJ4cFlSS3dUU3p1OVdCUQ?oc=5">Bandai Unveils New Gundam SEED FREEDOM Cavalier Aifrid METAL ROBOT SPIRITS Figure</a> <em>(2 outlets)</em> — Essential Japan</li></ul></div>
+</section>
+
+<section class="tl" id="tl">
+  <h2 id="timeline">Timeline</h2>
+  <p class="sub">Curated milestones — the developments that changed the state of
+     the field, not everything that was announced.</p>
+  <div class="ctrl">
+    <div class="seg">
+      <button type="button" data-scale="month" aria-pressed="true">By month · 2025&ndash;now</button>
+      <button type="button" data-scale="year" aria-pressed="false">By year · pre-2025</button>
+    </div>
+    <span class="count"></span>
+  </div>
+  <div class="cats"><button class="cat" type="button" data-cat="models" aria-pressed="true" style="--c:#7c8cf8"><span class="dot"></span>Foundation models</button><button class="cat" type="button" data-cat="humanoid" aria-pressed="true" style="--c:#e8834f"><span class="dot"></span>Humanoids</button><button class="cat" type="button" data-cat="deploy" aria-pressed="true" style="--c:#4fb286"><span class="dot"></span>Deployment</button><button class="cat" type="button" data-cat="capital" aria-pressed="true" style="--c:#d4a13c"><span class="dot"></span>Capital</button><button class="cat" type="button" data-cat="policy" aria-pressed="true" style="--c:#d2596b"><span class="dot"></span>Policy</button><button class="cat" type="button" data-cat="hardware" aria-pressed="true" style="--c:#9b7fc4"><span class="dot"></span>Hardware &amp; infra</button></div>
+  <div class="track"><div class="per" data-scale="month"><h3>July 2026 <span></span></h3><div class="ev" data-scale="month" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Symbotic acquires ARMS Innovations</div><div class="x">Moves beyond automation into &#x27;warehouse operations optimization&#x27; spanning robots and human workflows. Q2 FY26 revenue +23% to $676M, swinging to $9M net income. <a href="https://www.symbotic.com/news/symbotic-announces-acquisition-of-arms-innovations-advancing-a-new-era-of-warehouse-operations-optimization/" target="_blank" rel="noopener">Symbotic</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">Mistral releases Robostral Navigate</div><div class="x">Single-camera navigation from language prompts, hardware-agnostic, trained entirely in simulation. Europe&#x27;s first serious robot foundation model entry. <a href="https://www.bloomberg.com/news/articles/2026-07-08/mistral-ai-releases-robotics-model-to-support-physical-ai-push" target="_blank" rel="noopener">Bloomberg</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">NVIDIA Cosmos 3 Edge; Japan launches a national Physical AI Initiative</div><div class="x">A real-time world model for perception and navigation, announced alongside a Japanese government-backed program and Noetra — a Sony/SoftBank/NEC/Honda-backed multimodal foundation model targeting FY2030. <a href="https://www.cnbc.com/2026/07/16/nvidia-reveals-new-ai-model-and-expands-japans-physical-ai-ecosystem.html" target="_blank" rel="noopener">CNBC</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Agility discloses 65,000 Digit operating hours</div><div class="x">Across nine customer facilities, with $300M+ in multi-year orders and a new 60,000 sq ft Fremont hub. The most credible Western deployment record. <a href="https://www.globenewswire.com/news-release/2026/07/28/3333986/0/en/Humanoid-Global-Provides-Update-on-Agility-Robotics-Public-Listing-Opens-Silicon-Valley-AI-Hub-to-Scale-Digit-Deployments.html" target="_blank" rel="noopener">GlobeNewswire</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="policy" style="--c:#d2596b" aria-expanded="false"><div class="m">Policy</div><div class="t">US bans imports of new Chinese humanoid and quadruped models</div><div class="x">The FCC cites surveillance and remote-commandeering risk. Applies only to models not yet approved — deployed units and previously certified models keep operating. Of ~15,000 humanoids shipped globally in 2025, Unitree and AGIBOT each shipped 5,000+. <a href="https://www.aljazeera.com/economy/2026/7/29/us-bans-imports-of-new-chinese-robots-over-security-concerns" target="_blank" rel="noopener">Al Jazeera</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Unitree launches a ¥4.2B STAR Market IPO</div><div class="x">~$620M raised at a ~¥42B ($5.9-6.2B) valuation, after clearing CSRC review in 73 days — the fastest on record under STAR&#x27;s pre-review mechanism. 2025 revenue ~$235M at ~60% gross margins, profitable on actuators. The sector&#x27;s first public valuation benchmark. <a href="https://www.caixinglobal.com/2026-07-31/robotics-startup-unitree-launches-620-million-star-market-ipo-102469723.html" target="_blank" rel="noopener">Caixin</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">Gemini Robotics 2 controls a full humanoid under one policy</div><div class="x">Google DeepMind&#x27;s first policy driving legs, torso, arms and multi-finger hands together — walking, crouching and balancing while manipulating. Adapts to new embodiments in a few hours of training. Ships with ER 2 for reasoning and On-Device 2 for local inference. <a href="https://deepmind.google/blog/gemini-robotics-2-brings-whole-body-intelligence-to-robots/" target="_blank" rel="noopener">Google DeepMind</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Allen Control Systems raises $200M for counter-drone turrets</div><div class="x">Series B alongside a US Marine Corps contract for autonomous gun turrets using conventional ammunition under human supervision. Defense autonomy attracts growth-stage capital.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>June 2026 <span></span></h3><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Largest capital month on record: $1.61B</div><div class="x">Concentrated in three deals. Capital consolidates into fewer, larger bets rather than broadening.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>February 2026 <span></span></h3><div class="ev" data-scale="month" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Atlas reaches Hyundai&#x27;s Georgia Metaplant</div><div class="x">First confirmed enterprise-grade humanoid deployment for Boston Dynamics, at the Metaplant Application Center.</div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Toyota Canada signs a Robots-as-a-Service deal for seven Digits</div><div class="x">Agility Digit units at the Woodstock, Ontario plant. RaaS rather than capex is emerging as the humanoid business model.</div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Apptronik raises $350M; humanoid funding hits $1.29B for the month</div><div class="x">Series A led by B Capital, aimed at Apollo deployments with Mercedes-Benz and GXO. Five disclosed deals in the month.</div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Unitree lists on Amazon US at $17,990</div><div class="x">A capable humanoid becomes a consumer-catalog purchase in the US — five months before the import ban.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>January 2026 <span></span></h3><div class="ev" data-scale="month" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Boston Dynamics begins electric Atlas production</div><div class="x">Announced production-ready at CES. All 2026 units are committed to Hyundai and Google DeepMind as R&amp;D partners rather than sold broadly. <a href="https://www.technology.org/2026/07/18/humanoid-robots-in-2026-what-is-actually-deployed/" target="_blank" rel="noopener">Technology.org</a></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Skild AI closes ~$1.4B Series C at $14B+</div><div class="x">Reported as the largest robotics-AI round on record.</div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Figure goes commercial at BMW Spartanburg</div><div class="x">40 Figure 03 units deployed on commercial terms at roughly $25 per robot-operating-hour — the first published per-hour price for humanoid labor. BotQ reported at one robot every 90 minutes.</div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Tesla concedes Optimus is collecting data, not working</div><div class="x">On the Q4 2025 call, Musk says in-factory Optimus units exist to generate training data rather than perform productive labor. A useful deflation of the deployment narrative.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>December 2025 <span></span></h3><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">SoftBank and NVIDIA in talks to fund Skild AI at $14B</div><div class="x">Nearly tripling its prior valuation, and a signal that robot foundation models were being priced like frontier labs. <a href="https://techcrunch.com/2025/12/08/softbank-and-nvidia-reportedly-in-talks-to-fund-skildai-at-14b-nearly-tripling-its-value/" target="_blank" rel="noopener">TechCrunch</a></div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>November 2025 <span></span></h3><div class="ev" data-scale="month" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Figure publishes hard BMW numbers</div><div class="x">1,250+ operating hours, 90,000+ sheet-metal parts, ~1.2M steps, supporting production of 30,000+ BMW X3s. The first humanoid utilization data specific enough to argue with. <em>Figure</em></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Tesla commits a Gigafactory Texas line to Optimus</div><div class="x">Announced capacity of 10M units/year by 2027 — an order of magnitude beyond anything shipped, and the clearest statement that Tesla is betting the factory on it.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>October 2025 <span></span></h3><div class="ev" data-scale="month" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">Gemini Robotics 1.5 and ER 1.5</div><div class="x">Multi-embodiment VLA with motion transfer between robot bodies, and a state-of-the-art embodied-reasoning companion model. <a href="https://arxiv.org/pdf/2510.03342" target="_blank" rel="noopener">arXiv</a></div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>September 2025 <span></span></h3><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Figure raises $1B+ at a $39B valuation</div><div class="x">The largest Western humanoid round to date, and the valuation that reset the sector&#x27;s comparables.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>June 2025 <span></span></h3><div class="ev" data-scale="month" data-cat="capital" style="--c:#d4a13c" aria-expanded="false"><div class="m">Capital</div><div class="t">Unitree hits unicorn status at $1.3B</div><div class="x">Round led by ByteDance, Alibaba and Tencent. Chinese humanoid capital consolidates behind the volume leader. <em>Reuters</em></div><div class="more">Click to expand</div></div></div><div class="per" data-scale="month"><h3>March 2025 <span></span></h3><div class="ev" data-scale="month" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">Gemini Robotics and Gemini Robotics-ER</div><div class="x">Google DeepMind ships a production-grade VLA built on Gemini 2.0, roughly doubling generalization-benchmark performance over prior VLAs, plus a separate embodied-reasoning model. <em>Google DeepMind</em></div><div class="more">Click to expand</div></div><div class="ev" data-scale="month" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">NVIDIA GR00T N1 at GTC</div><div class="x">An open humanoid foundation model plus simulation tooling. NVIDIA positions itself as the arms dealer of physical AI rather than a robot maker.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2005 <span></span></h3><div class="ev" data-scale="year" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Stanley wins the DARPA Grand Challenge</div><div class="x">Stanford&#x27;s VW Touareg completes 132 miles of desert autonomously after no vehicle finished in 2004. The starting gun for modern autonomous ground vehicles.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2007 <span></span></h3><div class="ev" data-scale="year" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">DARPA Urban Challenge</div><div class="x">Six teams complete a 60-mile urban course with traffic rules and moving obstacles. The talent pool here seeded Waymo, Cruise, Aurora and Argo.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2012 <span></span></h3><div class="ev" data-scale="year" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Amazon acquires Kiva Systems for $775M</div><div class="x">Mobile-robot goods-to-person fulfillment moves from novelty to the default architecture for large warehouses. Still the single largest robotics deployment by unit count.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2013 <span></span></h3><div class="ev" data-scale="year" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Google acquires Boston Dynamics; DARPA Robotics Challenge trials</div><div class="x">Google buys eight robotics companies in a year. The DRC pushes humanoid mobility and manipulation into a public benchmark.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2015 <span></span></h3><div class="ev" data-scale="year" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">DARPA Robotics Challenge finals</div><div class="x">The falling-robot compilation becomes the field&#x27;s reality check: teleoperated humanoids struggle with doors and valves. Sets expectations for a decade.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2017 <span></span></h3><div class="ev" data-scale="year" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">SoftBank buys Boston Dynamics; Atlas backflips</div><div class="x">Dynamic locomotion is visibly solved. Manipulation and autonomy are not — the gap that defines the next eight years.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2020 <span></span></h3><div class="ev" data-scale="year" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Boston Dynamics Spot goes on general sale</div><div class="x">$74,500 quadruped becomes the first widely commercially available legged robot. Inspection at utilities, construction and energy sites is the durable use case.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2021 <span></span></h3><div class="ev" data-scale="year" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Hyundai acquires Boston Dynamics; Tesla announces Optimus</div><div class="x">Hyundai takes a controlling stake at ~$1.1B valuation. Tesla announces Optimus at AI Day with a person in a suit — but commits an automaker to humanoids.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2022 <span></span></h3><div class="ev" data-scale="year" data-cat="humanoid" style="--c:#e8834f" aria-expanded="false"><div class="m">Humanoids</div><div class="t">Optimus prototype walks; Figure founded</div><div class="x">Tesla shows working hardware at AI Day 2. Figure AI is founded to build a general-purpose humanoid, and becomes the best-funded Western entrant.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2023 <span></span></h3><div class="ev" data-scale="year" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">RT-2 — the first vision-language-action model</div><div class="x">Google DeepMind trains a robot policy on internet-scale vision-language data plus robot demonstrations, showing transfer of semantic knowledge into physical action. The VLA paradigm the whole field now runs on starts here.</div><div class="more">Click to expand</div></div></div><div class="per" data-scale="year"><h3>2024 <span></span></h3><div class="ev" data-scale="year" data-cat="models" style="--c:#7c8cf8" aria-expanded="false"><div class="m">Foundation models</div><div class="t">π0 and GR00T — foundation models become the field&#x27;s organizing idea</div><div class="x">Physical Intelligence releases π0, a cross-embodiment VLA. NVIDIA announces Project GR00T at GTC alongside the Isaac/Jetson robotics stack. Hardware-agnostic policies become the dominant thesis.</div><div class="more">Click to expand</div></div><div class="ev" data-scale="year" data-cat="deploy" style="--c:#4fb286" aria-expanded="false"><div class="m">Deployment</div><div class="t">Figure–BMW and the first automaker humanoid pilots</div><div class="x">Humanoids enter real automotive plants on narrow tasks. Pilot, not production — but the first credible industrial foothold.</div><div class="more">Click to expand</div></div></div></div>
+  <p class="empty" hidden>No events match these filters.</p>
+</section>
+</article>
+  </div>
+</div>
+<footer><div class="wrap">
+  <div>85 items from 73 outlets · last 26h (first run — no prior watermark) · generated 2026-08-05 21:27 local</div>
+  <div class="archive" id="archive"><a href="index.html">Full log &rarr;</a><a href="latest.html">latest</a></div>
+</div></footer>
+<script>
+(function(){
+  var r=document.documentElement, k='padigest-theme', s=localStorage.getItem(k);
+  if(s) r.setAttribute('data-theme',s);
+  var b=document.getElementById('theme');
+  if(b) b.onclick=function(){
+    var cur=r.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    r.setAttribute('data-theme',next); localStorage.setItem(k,next);
+  };
+  var links=[].slice.call(document.querySelectorAll('nav.toc a')),
+      heads=links.map(function(a){return document.getElementById(a.hash.slice(1))})
+                 .filter(Boolean);
+  if(!heads.length) return;
+  function sync(){
+    var y=window.scrollY+90, i=0;
+    heads.forEach(function(h,n){ if(h.offsetTop<=y) i=n });
+    links.forEach(function(a,n){ a.classList.toggle('on', n===i) });
+  }
+  addEventListener('scroll',sync,{passive:true}); sync();
+})();
+</script>
+<script>
+(function(){
+  var root=document.getElementById('tl'); if(!root) return;
+  var evs=[].slice.call(root.querySelectorAll('.ev')),
+      pers=[].slice.call(root.querySelectorAll('.per')),
+      cats=[].slice.call(root.querySelectorAll('.cat')),
+      scales=[].slice.call(root.querySelectorAll('.seg button')),
+      count=root.querySelector('.count'),
+      empty=root.querySelector('.empty'),
+      scale='month';
+
+  var off={};
+  function apply(){
+    var shown=0;
+    evs.forEach(function(e){
+      var ok = e.dataset.scale===scale && !off[e.dataset.cat];
+      e.hidden=!ok; if(ok) shown++;
+    });
+    pers.forEach(function(p){
+      var any=[].slice.call(p.querySelectorAll('.ev')).some(function(e){return !e.hidden});
+      p.hidden=!any;
+      var n=p.querySelector('h3 span');
+      if(n) n.textContent=any?('· '+p.querySelectorAll('.ev:not([hidden])').length):'';
+    });
+    count.textContent=shown+' event'+(shown===1?'':'s');
+    empty.hidden=shown>0;
+  }
+  cats.forEach(function(c){
+    c.onclick=function(){
+      var on=c.getAttribute('aria-pressed')==='true';
+      c.setAttribute('aria-pressed',String(!on));
+      off[c.dataset.cat]=on; apply();
+    };
+  });
+  scales.forEach(function(b){
+    b.onclick=function(){
+      scale=b.dataset.scale;
+      scales.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+      apply();
+    };
+  });
+  evs.forEach(function(e){
+    if(!e.querySelector('.x')) return;
+    e.onclick=function(ev){
+      if(ev.target.tagName==='A') return;
+      e.setAttribute('aria-expanded', e.getAttribute('aria-expanded')==='true'?'false':'true');
+    };
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

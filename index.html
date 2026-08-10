@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physical AI Digest — Historical log</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#faf9f7; --panel:#fff; --ink:#1b1a18; --muted:#6b6862; --faint:#96928a;
+  --rule:#e6e2db; --accent:#b4471f; --accent-soft:#fdf1ec; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14150f; --panel:#1b1c16; --ink:#eceadf; --muted:#a8a496; --faint:#77746a;
+    --rule:#2d2e26; --accent:#e8834f; --accent-soft:#2a1c14; --shadow:none;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#faf9f7; --panel:#fff; --ink:#1b1a18; --muted:#6b6862; --faint:#96928a;
+  --rule:#e6e2db; --accent:#b4471f; --accent-soft:#fdf1ec; --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+:root[data-theme="dark"]{
+  --bg:#14150f; --panel:#1b1c16; --ink:#eceadf; --muted:#a8a496; --faint:#77746a;
+  --rule:#2d2e26; --accent:#e8834f; --accent-soft:#2a1c14; --shadow:none;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  font-feature-settings:"kern","liga";
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- masthead ---------- */
+header.masthead{border-bottom:1px solid var(--rule);background:var(--panel)}
+.masthead .wrap{padding-top:34px;padding-bottom:26px}
+.kicker{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  font-weight:650;margin:0 0 10px
+}
+h1{
+  margin:0;font-size:clamp(28px,4.2vw,42px);line-height:1.12;letter-spacing:-.022em;
+  font-weight:680;font-family:ui-serif,Georgia,"Times New Roman",serif;
+}
+.meta{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-size:12.5px;color:var(--muted);background:var(--bg);border:1px solid var(--rule);
+  border-radius:999px;padding:4px 11px;white-space:nowrap
+}
+.chip b{color:var(--ink);font-weight:620}
+.actions{position:absolute;top:22px;right:24px;display:flex;gap:8px}
+.btn{
+  font:inherit;font-size:12.5px;color:var(--muted);background:var(--panel);
+  border:1px solid var(--rule);border-radius:8px;padding:6px 11px;cursor:pointer;
+  text-decoration:none;line-height:1.4
+}
+.btn:hover{color:var(--ink);border-color:var(--accent)}
+.masthead{position:relative}
+/* On narrow screens the absolute buttons would sit on top of the kicker. */
+@media (max-width:620px){
+  .actions{position:static;justify-content:flex-end;margin-bottom:14px}
+  .masthead .wrap{padding-top:20px}
+}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:210px minmax(0,1fr);gap:52px;padding:38px 0 80px;align-items:start}
+.cols.nonav{grid-template-columns:minmax(0,1fr)}
+.cols.nonav article{max-width:none}
+/* ---------- toc ---------- */
+nav.toc{position:sticky;top:24px;font-size:13.5px;border-left:2px solid var(--rule);padding-left:18px}
+nav.toc .lbl{
+  font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);
+  font-weight:650;margin-bottom:12px
+}
+nav.toc a{
+  display:block;padding:5px 0;color:var(--muted);text-decoration:none;line-height:1.4;
+  border-left:2px solid transparent;margin-left:-20px;padding-left:18px
+}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+
+/* Must come AFTER the nav.toc rules above: media queries add no specificity,
+   so a later same-specificity rule would win and leave the sidebar sticky —
+   floating it over the article on every sub-880px window. */
+@media (max-width:880px){
+  .cols{grid-template-columns:1fr;gap:0;padding-top:24px}
+  nav.toc{
+    position:static;margin-bottom:32px;border-left:0;
+    border-top:1px solid var(--rule);padding:20px 0 0
+  }
+}
+
+/* ---------- article ---------- */
+article{max-width:70ch}
+article h2{
+  margin:0 0 18px;font-size:25px;line-height:1.22;letter-spacing:-.016em;font-weight:660;
+  font-family:ui-serif,Georgia,serif;scroll-margin-top:24px
+}
+article h2:not(:first-child){margin-top:52px;padding-top:30px;border-top:1px solid var(--rule)}
+article h3{
+  margin:38px 0 14px;font-size:13px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--accent);font-weight:660;scroll-margin-top:24px
+}
+article p{margin:0 0 17px}
+article ul,article ol{margin:0 0 20px;padding-left:0;list-style:none}
+article ol{counter-reset:n}
+article li{position:relative;margin:0 0 15px;padding-left:20px}
+article ul>li::before{
+  content:"";position:absolute;left:3px;top:.68em;width:5px;height:5px;
+  border-radius:50%;background:var(--accent);opacity:.55
+}
+article ol>li{counter-increment:n}
+article ol>li::before{
+  content:counter(n);position:absolute;left:0;top:.1em;font-size:12px;
+  color:var(--faint);font-variant-numeric:tabular-nums
+}
+article li>ul,article li>ol{margin:12px 0 0}
+article strong{font-weight:645;color:var(--ink)}
+article em{font-style:italic;color:var(--muted)}
+article a{
+  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);
+  padding-bottom:.5px
+}
+article a:hover{background:var(--accent-soft);color:var(--accent)}
+article blockquote{
+  margin:0 0 20px;padding:2px 0 2px 18px;border-left:2px solid var(--accent);
+  color:var(--muted);font-style:italic
+}
+article code{
+  font:0.87em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accent-soft);
+  padding:1.5px 5px;border-radius:4px
+}
+article pre{
+  background:var(--panel);border:1px solid var(--rule);border-radius:8px;
+  padding:14px 16px;overflow-x:auto;margin:0 0 20px
+}
+article pre code{background:none;padding:0}
+article hr{border:0;border-top:1px solid var(--rule);margin:36px 0}
+
+/* ---------- "Everything at a glance" panel ---------- */
+h2#everything-at-a-glance{
+  margin-top:44px;padding:0 0 0 16px;border-top:0;border-left:3px solid var(--accent);
+  font-size:15px;letter-spacing:.09em;text-transform:uppercase;font-family:inherit;
+  font-weight:660;color:var(--accent)
+}
+h2#everything-at-a-glance + ul{
+  background:var(--panel);border:1px solid var(--rule);border-radius:10px;
+  padding:20px 22px 20px 20px;box-shadow:var(--shadow);margin-bottom:8px
+}
+h2#everything-at-a-glance + ul > li{margin-bottom:11px;padding-left:18px;font-size:15px;line-height:1.55}
+h2#everything-at-a-glance + ul > li:last-child{margin-bottom:0}
+h2#everything-at-a-glance + ul > li::before{top:.62em;width:4px;height:4px;opacity:.7}
+h2#everything-at-a-glance + ul > li > strong{
+  color:var(--accent);font-weight:650;font-size:12.5px;letter-spacing:.05em;
+  text-transform:uppercase
+}
+
+/* ---------- run log (what happened between runs) ---------- */
+.rl{margin-top:56px;padding-top:34px;border-top:1px solid var(--rule)}
+.rl h2{margin:0 0 6px}
+.rl .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.rl .run{border-left:2px solid var(--rule);padding:0 0 4px 18px;margin:0 0 22px;position:relative}
+.rl .run.cur{border-left-color:var(--accent)}
+.rl .run::before{
+  content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--rule)
+}
+.rl .run.cur::before{border-color:var(--accent)}
+.rl .hd{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:9px}
+.rl .when{font-weight:645;font-size:14.5px}
+.rl .tag{
+  font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:650;
+  color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px
+}
+.rl .win{font-size:12.5px;color:var(--faint)}
+.rl ul{margin:0;padding:0;list-style:none}
+.rl li{position:relative;padding-left:16px;margin:0 0 7px;font-size:14px;line-height:1.55;color:var(--muted)}
+.rl li::before{
+  content:"";position:absolute;left:2px;top:.66em;width:4px;height:4px;
+  border-radius:50%;background:var(--accent);opacity:.5
+}
+.rl li strong{color:var(--accent);font-weight:650;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.rl li a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.rl li a:hover{border-color:var(--accent);color:var(--accent)}
+.rl li em{font-style:normal;color:var(--faint);font-size:12.5px}
+.rl .none{color:var(--faint);font-size:13.5px;font-style:italic}
+
+/* ---------- interactive timeline ---------- */
+.tl{margin-top:56px;padding-top:34px;border-top:1px solid var(--rule)}
+.tl h2{margin:0 0 6px}
+.tl .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.tl .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tl .seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.tl .seg button{
+  font:inherit;font-size:12.5px;padding:7px 13px;border:0;background:var(--panel);
+  color:var(--muted);cursor:pointer;border-right:1px solid var(--rule)
+}
+.tl .seg button:last-child{border-right:0}
+.tl .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.tl .cats{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.tl .cat{
+  font:inherit;font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--rule);background:var(--panel);color:var(--muted);
+  display:inline-flex;align-items:center;gap:6px
+}
+.tl .cat .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.tl .cat[aria-pressed="false"]{opacity:.4}
+.tl .cat[aria-pressed="true"]{color:var(--ink);border-color:var(--c)}
+.tl .count{font-size:12.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+
+.tl .track{position:relative;padding-left:26px}
+.tl .track::before{
+  content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--rule)
+}
+.tl .per{margin:0 0 6px;position:relative}
+.tl .per > h3{
+  margin:22px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink);font-weight:660
+}
+.tl .per:first-child > h3{margin-top:0}
+.tl .per > h3::before{
+  content:"";position:absolute;left:-26px;margin-top:5px;width:14px;height:14px;
+  border-radius:50%;background:var(--bg);border:2px solid var(--accent)
+}
+.tl .per > h3 span{color:var(--faint);font-weight:500;letter-spacing:.04em;margin-left:8px}
+.tl .ev{
+  position:relative;background:var(--panel);border:1px solid var(--rule);
+  border-left:3px solid var(--c);border-radius:8px;padding:11px 14px;margin:0 0 8px;
+  cursor:pointer
+}
+.tl .ev:hover{border-color:var(--c)}
+.tl .ev .t{font-weight:620;font-size:14.5px;line-height:1.4}
+.tl .ev .m{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:3px;font-weight:640}
+.tl .ev .x{
+  font-size:14px;color:var(--muted);line-height:1.6;margin-top:9px;
+  display:none
+}
+.tl .ev[aria-expanded="true"] .x{display:block}
+.tl .ev .x a{color:var(--ink);border-bottom:1px solid var(--c)}
+.tl .ev .more{font-size:11.5px;color:var(--faint);margin-top:6px}
+.tl .ev[aria-expanded="true"] .more{display:none}
+.tl .empty{color:var(--muted);font-size:14px;padding:20px 0}
+@media print{ .tl .ev .x{display:block} .tl .ctrl,.tl .cats{display:none} }
+
+/* ---------- historical log ---------- */
+/* display:table overrides the generic `article table{display:block}` rule
+   further down, which would otherwise apply to the log too. */
+.log{width:100%;border-collapse:collapse;font-size:14px;display:table}
+.log th{
+  text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--faint);font-weight:650;padding:0 14px 10px 0;border-bottom:1px solid var(--rule)
+}
+.log td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.log tr:hover td{background:var(--accent-soft)}
+.log .d a{font-weight:640;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+.log .d a:hover{color:var(--accent)}
+.log .n{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.log .w{color:var(--muted);font-size:13px}
+.log .t{color:var(--muted);font-size:13px}
+@media (max-width:720px){
+  .log .w,.log th.w{display:none}
+}
+article table{border-collapse:collapse;width:100%;margin:0 0 20px;font-size:14.5px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--rule);padding:8px 11px;text-align:left}
+article th{background:var(--panel);font-weight:640}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--rule);background:var(--panel);color:var(--muted);font-size:13px}
+footer .wrap{padding:24px 0 40px}
+footer a{color:var(--muted)}
+.archive{margin-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+.archive a{
+  font-size:12.5px;text-decoration:none;color:var(--muted);background:var(--bg);
+  border:1px solid var(--rule);border-radius:6px;padding:3px 9px
+}
+.archive a:hover{color:var(--accent);border-color:var(--accent)}
+@media print{
+  nav.toc,.actions,footer{display:none}
+  .cols{grid-template-columns:1fr}
+  body{background:#fff}
+  article a{border-bottom:0;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="actions">
+      <button class="btn" id="theme" type="button">Theme</button>
+      <a class="btn" href="latest.html">Latest</a>
+    </div>
+    <p class="kicker">Physical AI &amp; Robotics Briefing</p>
+    <h1>Historical log</h1>
+    <div class="meta"><span class="chip"><b>1</b> runs</span><span class="chip"><b>85</b> items logged</span></div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="cols nonav">
+    
+    <article><table class="log"><thead><tr><th>Digest</th><th class='w'>Window covered</th><th>Items</th><th>Outlets</th><th>Verticals</th><th>Busiest</th></tr></thead><tbody><tr><td class="d"><a href="2026-08-05.html">Aug 5, 2026</a><div class="t">9:06 PM</div></td><td class="w">last 26h (first run — no prior watermark)</td><td class="n">85</td><td class="n">73</td><td class="n">4</td><td class="t">Humanoids</td></tr></tbody></table></article>
+  </div>
+</div>
+<footer><div class="wrap">
+  <div>Every run, newest first. Each row is one digest.</div>
+  
+</div></footer>
+<script>
+(function(){
+  var r=document.documentElement, k='padigest-theme', s=localStorage.getItem(k);
+  if(s) r.setAttribute('data-theme',s);
+  var b=document.getElementById('theme');
+  if(b) b.onclick=function(){
+    var cur=r.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    r.setAttribute('data-theme',next); localStorage.setItem(k,next);
+  };
+  var links=[].slice.call(document.querySelectorAll('nav.toc a')),
+      heads=links.map(function(a){return document.getElementById(a.hash.slice(1))})
+                 .filter(Boolean);
+  if(!heads.length) return;
+  function sync(){
+    var y=window.scrollY+90, i=0;
+    heads.forEach(function(h,n){ if(h.offsetTop<=y) i=n });
+    links.forEach(function(a,n){ a.classList.toggle('on', n===i) });
+  }
+  addEventListener('scroll',sync,{passive:true}); sync();
+})();
+</script>
+<script></script>
+</body>
+</html>
